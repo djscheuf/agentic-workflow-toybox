@@ -1,3 +1,5 @@
 .process
 *.done.json
 *.atif.json
+
+node_modules
