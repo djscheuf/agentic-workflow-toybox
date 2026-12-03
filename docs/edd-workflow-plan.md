@@ -27,6 +27,9 @@ EDD Assumes we can see improvement between runs. In a programatic sense that mea
 1. We need a structured test case format, which can be easily machine read
 2. We need a way to associated specific evaluation tests with specific test cases, like by id. 
 
+### Agentic Action Tracing
+All Agentic actions, whether Evals, or EDD Plan/Do need to be traceable and observable. This means we need to be able to see what actions were taken, and what results were produced. So leveraging the Devin Trace export and pusing those to the workflow state storage is necessary for the Workflow Agentic actions. For teh Evals, the costs are already captured as part of the Eval results, so that should be sufficient.
+
 ## Contracts
 
 ### Workflow Input
@@ -68,3 +71,34 @@ EDD Assumes we can see improvement between runs. In a programatic sense that mea
 - Duration in Seconds
 - Token Usage
 - Changes: List of files modified
+
+## Thoughts on the Workflow
+I want the workflow to fail fast, with clear error messages, and detailed logs. 
+
+I want to be able to run multiple instances in parallel on different configurations. That means the workflow need to be able to to detect potential collisions, and bail out before they happen. Mutex is one option. State directories with Zettel ids is another. To detect 'impact scope' collisions, we need the skill to be changed from the incoming config, AND to ensure that the EDD-Do ONLY changes stuff within it's scope. 
+
+When we start the workflow, it should create it's start directory, and confirm it hace access to the folder. 
+Logs go to the state directory. 
+
+Then the workflow should verify the config file is valid, and that the skill folder exists, that it can detect Test cases, and an Eval Suite. (with logs)
+
+If the config is invalid, the workflow should fail fast with a clear error message about what is wrong. 
+
+Then the workflow should run the current eval suite, and save the results to the state directory. 
+
+Then the workflow shoudl compose the edd-plan input, likely capturing it to the state folder. 
+With the edd-plan input, the workflow should invoke the EDD-Plan agent, with the input. 
+Then the workflow should verify the output plan, confirming schema, and that the plan is executable. 
+if the plan is No-change, or the plan is NOT executable( like wanting to change our of scope files), the workflow should exit with a clear message. In the Case of No-Change, then the workflow should resolve, with a result file indicating No-Change was determined, and reporting other summarized completion results. 
+
+Then the Workflow should invoke the EDD-Do agent, with the plan file as input. 
+Then the workflow should verify the output of the EDD-Do agent, confirming that the changes were made in an acceptable scope, likely using git? ( Might run into issues with parallel runs, solve later)
+
+If the EDD-Do agent fails, or the changes are invalid, the workflow should exit with a clear error message. 
+
+Then the Workflow should run the eval suite again, and save the  NEW results to the state directory too. 
+
+Then the workflow should compare the old and new results, and determine if the changes were successful, partially successful, or failed. The workflow should create a result file indicating the outcome, and reporting other summarized completion results.
+
+
+
