@@ -50,7 +50,7 @@
     "name": "Happy path - plans deterministic uncovered test-case before judge test-cases",
     "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-mixed-uncovered.md",
     "assertions": [
-      { "type": "icontains", "value": "Add Test" },
+      { "type": "icontains", "value": "add_test" },
       { "type": "icontains", "value": "TC-004" }
     ],
     "covers_test_case_ids": ["TC-003"]
