@@ -1,0 +1,6 @@
+{
+  "skill": ".agents/skills/grade-story-analysis",
+  "state_root": ".process/edd",
+  "modification_scope": [".agents/skills/grade-story-analysis/"],
+  "limits": { "max_seconds": 3600 }
+}

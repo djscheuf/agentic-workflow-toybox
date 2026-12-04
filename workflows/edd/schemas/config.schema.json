@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "edd/config.schema.json",
+  "title": "EDD workflow run configuration",
+  "type": "object",
+  "required": ["skill", "state_root", "modification_scope"],
+  "properties": {
+    "skill": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Repository-relative path to the skill folder being refined."
+    },
+    "suite": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Repository-relative path to the eval suite JSON. If omitted, exactly one *.suite.json must exist under <skill>/_tests/."
+    },
+    "test_cases": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Repository-relative path to the required test-case catalog. Defaults to <skill>/_tests/test-cases.json when that file exists."
+    },
+    "state_root": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Repository-relative root folder for run state storage. Each run gets <state_root>/<run_id>/."
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "description": "Optional run identifier. Defaults to a UTC timestamp (YYYYMMDD-HHMMSS). Must not already exist under state_root."
+    },
+    "modification_scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Repository-relative path prefixes edd-do is authorized to change. plan.intended_files must be a subset."
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "max_seconds": { "type": "integer", "minimum": 1 },
+        "max_tokens": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

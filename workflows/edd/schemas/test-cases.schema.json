@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "edd/test-cases.schema.json",
+  "title": "Required test-case catalog for a skill",
+  "description": "Bare array of groups — the JSON form of the test-cases.yaml standard derived from a skill's _tests/test_cases.md. Each case carries a stable id that eval tests reference via covers_test_case_ids.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["group", "tests"],
+    "properties": {
+      "group": { "type": "string", "minLength": 1 },
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["id", "description", "given", "when", "then"],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^TC-[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "description": "Stable case id, e.g. TC-001. Referenced by covers_test_case_ids in eval tests."
+            },
+            "description": { "type": "string", "minLength": 1 },
+            "given": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "when": { "type": "string", "minLength": 1 },
+            "then": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": false
+  }
+}
