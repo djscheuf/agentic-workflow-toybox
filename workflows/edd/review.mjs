@@ -39,7 +39,7 @@ export async function review(ctx) {
     progress.status = result.result === "failure" ? "failed" : "completed";
     progress.result = result.result;
     progress.finished_at = new Date().toISOString();
-    await writeJson(progressPath, progress);
+    await writeJson(progressPath, progress, { overwrite: true });
   } catch { /* progress.json may not exist if setup itself failed */ }
 
   return result;

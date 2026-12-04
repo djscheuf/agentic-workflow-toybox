@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir, open, link, unlink, appendFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir, open, link, rename, unlink, appendFile } from "node:fs/promises";
 import { dirname, resolve, relative, isAbsolute, sep } from "node:path";
 import { randomUUID } from "node:crypto";
 import Ajv from "ajv";
@@ -22,7 +22,7 @@ export async function readJson(path, phase) {
   catch (error) { fail(phase, `invalid JSON in ${path}: ${error.message}`); }
 }
 
-export async function writeJson(path, data) {
+export async function writeJson(path, data, { overwrite = false } = {}) {
   await mkdir(dirname(path), { recursive: true });
   const temporary = `${path}.${randomUUID()}.tmp`;
   const file = await open(temporary, "wx", 0o600);
@@ -30,7 +30,7 @@ export async function writeJson(path, data) {
     await file.writeFile(`${JSON.stringify(data, null, 2)}\n`);
     await file.sync();
     await file.close();
-    await link(temporary, path);
+    await (overwrite ? rename(temporary, path) : link(temporary, path));
   } finally {
     await file.close().catch(() => {});
     await unlink(temporary).catch((error) => { if (error.code !== "ENOENT") throw error; });
@@ -63,7 +63,7 @@ export async function saveProgress(ctx, phase, data) {
   const progressPath = repoPath(ctx.repoRoot, ctx.paths.progress, phase);
   const progress = await readJson(progressPath, phase);
   progress.phases[phase] = { status: "completed", at: new Date().toISOString(), ...data };
-  await writeJson(progressPath, progress);
+  await writeJson(progressPath, progress, { overwrite: true });
 }
 
 // Console logger that buffers lines until attach() points it at the run's
