@@ -3,8 +3,8 @@
     "name": "Happy path - plans Add Test when tests pass and cases uncovered",
     "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.md",
     "assertions": [
-      { "type": "icontains", "value": "Change Decision" },
-      { "type": "icontains", "value": "Add Test" }
+      { "type": "icontains", "value": "decision" },
+      { "type": "icontains", "value": "add_test" }
     ],
     "covers_test_case_ids": ["TC-001", "TC-002"]
   },
