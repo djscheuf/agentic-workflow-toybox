@@ -1,0 +1,225 @@
+[
+  {
+    "group": "Pre-conditions",
+    "tests": [
+      {
+        "id": "TC-001",
+        "description": "Baseline preconditions: an existing skill has test-cases and a test-suite",
+        "given": [
+          "an existing skill with test-cases",
+          "the skill has a test-suite"
+        ],
+        "when": "the edd-plan skill evaluates the current EDD state",
+        "then": [
+          "the skill's test-cases and test-suite are available as planning inputs"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Plan for Add Tests",
+    "tests": [
+      {
+        "id": "TC-002",
+        "description": "Passing suite with uncovered test-cases plans to add one test",
+        "given": [
+          "ALL tests are passing",
+          "NOT all test-cases are covered"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "plan to add A test for ONE uncovered test-case"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Deterministic Tests go First",
+    "tests": [
+      {
+        "id": "TC-003",
+        "description": "Uncovered deterministic test-cases are planned before judge test-cases",
+        "given": [
+          "an existing skill with test-cases",
+          "an existing test-suite",
+          "ALL tests are passing",
+          "NOT all test-cases are covered",
+          "some uncovered deterministic test-cases",
+          "some uncovered judge test-cases"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "plan to add A test for ONE uncovered DETERMINISTIC test-case"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Judge Tests go Second",
+    "tests": [
+      {
+        "id": "TC-004",
+        "description": "Judge test-cases are planned only after all deterministic cases are covered",
+        "given": [
+          "an existing skill with test-cases",
+          "an existing test-suite",
+          "ALL tests are passing",
+          "NOT all test-cases are covered",
+          "ALL deterministic test-cases are covered",
+          "some uncovered judge test-cases remain"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "plan to add A test for ONE uncovered JUDGE test-case"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Plan for Modify Skill",
+    "tests": [
+      {
+        "id": "TC-005",
+        "description": "Tests failing due to poor agentic output plan a skill modification",
+        "given": [
+          "some tests are failing",
+          "those tests are failing due to poor Agentic Output"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "plan to modify the skill to fix the failing tests"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Plan for Modify Tests",
+    "tests": [
+      {
+        "id": "TC-006",
+        "description": "Tests failing due to interpretation failures plan a test-fixture modification",
+        "given": [
+          "some tests are failing",
+          "those tests are failing due to Interpretation Failures"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "plan to modify one test-fixture (such as the test prompt harness, or the test input data) to align with the expected conditions"
+        ]
+      },
+      {
+        "id": "TC-007",
+        "description": "Tests failing due to llm-judge misbehavior plan a single test modification",
+        "given": [
+          "some tests are failing",
+          "those tests are failing due to llm-judge mis-behaviors"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "plan to modify 1 Test to align quality expectations with the expected conditions"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Plan for NO-Change",
+    "tests": [
+      {
+        "id": "TC-008",
+        "description": "All tests passing and all cases covered plans NO-CHANGE",
+        "given": [
+          "ALL tests are passing",
+          "all test-cases are covered"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "plan for NO-CHANGE"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "No Test-Suite",
+    "tests": [
+      {
+        "id": "TC-009",
+        "description": "Missing test-suite plans to create the suite and add one covering test",
+        "given": [
+          "an existing skill with test-cases",
+          "NO test-suite"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "plan to create a test-suite",
+          "plan to add 1 test to cover 1 uncovered test-case"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "No Test Cases",
+    "tests": [
+      {
+        "id": "TC-010",
+        "description": "Missing test-cases plans NO-CHANGE and reports the gap to the user",
+        "given": [
+          "an existing skill",
+          "NO test-cases"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "plan NO-CHANGE",
+          "report there are no test-cases to the user"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "All Tests Failing",
+    "tests": [
+      {
+        "id": "TC-011",
+        "description": "All tests failing plans NO-CHANGE and reports the failures to the user",
+        "given": [
+          "an existing skill with test-cases",
+          "an existing test-suite",
+          "ALL tests are failing"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "plan NO-CHANGE",
+          "report all tests are failing to the user"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Universal Expectations",
+    "tests": [
+      {
+        "id": "TC-012",
+        "description": "Every plan document includes a Change Decision and a Description",
+        "given": [
+          "any scenario"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "create a plan document that includes a Change Decision (Add Test, Improve Skill, Modify Tests, or No Change)",
+          "create a plan document that includes a Description (brief written explanation of the change to be made)"
+        ]
+      },
+      {
+        "id": "TC-013",
+        "description": "Change plans include a Hypothesized Impact section",
+        "given": [
+          "any scenario that results in Add Test, Improve Skill, or Modify Tests"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "create a plan document that includes a Hypothesized Impact section",
+          "the Hypothesized Impact section includes either a written explanation, or a list of test-case IDs that would be impacted"
+        ]
+      }
+    ]
+  }
+]
