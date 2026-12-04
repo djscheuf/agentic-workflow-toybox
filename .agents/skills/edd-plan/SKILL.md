@@ -19,6 +19,9 @@ You are given a path to a plan-input JSON file, read it. Key fields:
 
 Read the referenced `test_cases` catalog and `baseline_results` when the summary is not enough to decide.
 
+## Always finish with the plan
+Every run MUST end with the complete plan document (the labelled headings plus the schema-conformant JSON, see "Output" below) emitted in the SAME turn. Read the input file, then the reference files you need (`schema/plan.schema.json`, `schema/plan.example.json`, `test_cases`, `baseline_results`), then immediately decide and emit the plan. Never stop after reading or with a status line such as "Let me check the plan schema and example..." — a run that ends without a plan is a failed run.
+
 ## Decide (in this order)
 Walk this list top-down; take the first matching rule.
 
@@ -32,6 +35,7 @@ Walk this list top-down; take the first matching rule.
 5. **All tests passing, some test-cases uncovered** → `add_test` for exactly ONE uncovered test-case:
    - prefer the lowest-numbered uncovered **deterministic** test-case.
    - only when all deterministic cases are covered, pick one uncovered **judge** test-case.
+   - when the catalog mixes both kinds, do not take a lower-numbered judge case ahead of a deterministic one (e.g. pick deterministic TC-004 over judge TC-003 or TC-005), and name the chosen test-case id (e.g. `TC-004`) in the `description` and `impacted_test_case_ids`.
 6. **All tests passing, all test-cases covered** → `no_change`.
 
 ## Output: the plan document
