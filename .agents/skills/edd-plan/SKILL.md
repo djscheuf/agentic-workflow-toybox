@@ -48,6 +48,12 @@ Write the plan as JSON conforming to `schema/plan.schema.json` (see `schema/plan
 
 If you cannot write files (eval harness), put the plan document in chat only.
 
+### Labelled headings (every plan, including `no_change`)
+Whether written to a file or presented in chat, the plan document MUST label its content with these exact headings, alongside the schema-conformant JSON (a bare JSON `decision` key or a heading like "Decision walkthrough" does NOT satisfy this):
+- `Change Decision` — the decision stated as Add Test, Improve Skill, Modify Tests, or No Change (matching the JSON `decision`).
+- `Description` — the brief explanation of the change (or, for No Change, why no change is needed).
+- `Hypothesized Impact` — REQUIRED for Add Test, Improve Skill, and Modify Tests; omit for No Change.
+
 ## Rules
 - ONE action per iteration. Never bundle "add two tests" or "fix fixture + prompt".
 - Never plan changes outside `modification_scope`; if the right fix is out of scope, plan `no_change` and say why.
