@@ -21,7 +21,7 @@ import { plan } from "./plan.mjs";
 import { doStep } from "./do.mjs";
 import { check } from "./check.mjs";
 import { review } from "./review.mjs";
-import { WorkflowError, createLogger } from "./lib/util.mjs";
+import { WorkflowError, createLogger, checkBudget } from "./lib/util.mjs";
 
 const OUTCOME_EXIT = { success: 0, neutral: 0, no_change: 0, failure: 1 };
 
@@ -37,16 +37,22 @@ async function workflow(configPath) {
   try {
 
     await inspect(ctx);
-    
+    checkBudget(ctx, "inspect");
+
     await baselineEval(ctx);
-    
+    checkBudget(ctx, "baseline-eval");
+
     await plan(ctx);
+    checkBudget(ctx, "plan");
     if (ctx.halt === "no_change") {
       ctx.outcome = "no_change";
       await ctx.log("workflow", "plan returned no_change — resolving without do/check");
-    } else {
+    } 
+    else {
       await doStep(ctx);
+      checkBudget(ctx, "do");
       await check(ctx);
+      checkBudget(ctx, "check");
       ctx.outcome = { improved: "success", neutral: "neutral", regressed: "failure" }[ctx.checkOutcome ?? "neutral"];
     }
   } catch (error) {

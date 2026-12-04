@@ -58,6 +58,31 @@ export function repoPath(root, path, phase) {
   return full;
 }
 
+export function tokensUsed(ctx) {
+  const total = (u) => (typeof u?.total_tokens === "number" ? u.total_tokens : 0);
+  return total(ctx.baseline?.usage) + total(ctx.candidate?.usage)
+    + Object.values(ctx.agentUsage ?? {}).reduce((sum, u) => sum + total(u), 0);
+}
+
+// Seconds left in the time budget (Infinity if no limit); used to cap child-process timeouts.
+export function remainingSeconds(ctx, fallback = Infinity) {
+  const max = ctx.config?.limits?.max_seconds;
+  return max === undefined ? fallback : Math.max(1, max - (Date.now() - ctx.startedAt) / 1000);
+}
+
+// Throws if the run has exceeded limits.max_seconds or limits.max_tokens.
+export function checkBudget(ctx, phase) {
+  const { max_seconds, max_tokens } = ctx.config?.limits ?? {};
+  const elapsed = (Date.now() - ctx.startedAt) / 1000;
+  if (max_seconds !== undefined && elapsed > max_seconds) {
+    fail("budget", `time limit exceeded after ${phase}: ${elapsed.toFixed(1)}s > ${max_seconds}s`);
+  }
+  const tokens = tokensUsed(ctx);
+  if (max_tokens !== undefined && tokens > max_tokens) {
+    fail("budget", `token limit exceeded after ${phase}: ${tokens} > ${max_tokens}`);
+  }
+}
+
 // Merge a phase record into progress.json. `data` is stored under phases[phase].
 export async function saveProgress(ctx, phase, data) {
   const progressPath = repoPath(ctx.repoRoot, ctx.paths.progress, phase);

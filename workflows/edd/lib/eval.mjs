@@ -1,5 +1,5 @@
 import { stat } from "node:fs/promises";
-import { fail, requireValue, readJson, repoPath } from "./util.mjs";
+import { fail, requireValue, readJson, repoPath, remainingSeconds } from "./util.mjs";
 import { runCommand, ErrorCode } from "../../../tools/prompt-eval/harness.mjs";
 
 const EVALUATOR = "tools/prompt-eval/evaluator.mjs";
@@ -14,7 +14,7 @@ export async function runEvalSuite(ctx, outputRel, phase) {
   const result = await runCommand(
     "node",
     [EVALUATOR, suite, "-o", outputRel, "--repo-root", repoRoot, "--quiet"],
-    (ctx.config.limits?.max_seconds ?? 3600) * 1000,
+    remainingSeconds(ctx, 3600) * 1000,
     { cwd: repoRoot },
   );
   const outputPath = repoPath(repoRoot, outputRel, phase);

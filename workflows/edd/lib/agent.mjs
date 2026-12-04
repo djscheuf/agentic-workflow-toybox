@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { fail, repoPath } from "./util.mjs";
+import { fail, repoPath, remainingSeconds } from "./util.mjs";
 import { runCommand, ErrorCode } from "../../../tools/prompt-eval/harness.mjs";
 
 const DEVIN_BIN = process.env.DEVIN_BIN || "devin";
@@ -23,7 +23,7 @@ export async function invokeSkill(ctx, { skillName, prompt, timeoutSeconds }) {
       "--respect-workspace-trust", "false",
       "--export", exportPath,
     ],
-    (timeoutSeconds ?? ctx.config.limits?.max_seconds ?? 3600) * 1000,
+    Math.min(timeoutSeconds ?? 3600, remainingSeconds(ctx, 3600)) * 1000,
     { cwd: repoRoot },
   );
   if (result.error_code !== ErrorCode.NONE) {
