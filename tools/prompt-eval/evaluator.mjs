@@ -139,6 +139,7 @@ export async function evaluate(suite, plan, { invoke = invokeDevin, runJudge = j
       const pass = values.every((a) => a.pass);
       return [job.test.slug, {
         name: job.test.name, request: job.test.request, parameters: job.test.parameters, rendered_prompt: job.test.rendered_prompt,
+        covers_test_case_ids: job.test.covers_test_case_ids ?? [],
         response: job.generation.stdout ?? null, target_usage: job.generation.usage ?? null, artifact_shared: job.group.jobs.length > 1,
         pass, status: error ? "error" : pass ? "pass" : "fail",
         score: error ? null : values.reduce((sum, a) => sum + a.score, 0) / values.length,

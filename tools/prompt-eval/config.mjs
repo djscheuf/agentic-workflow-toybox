@@ -71,8 +71,11 @@ export async function loadSuite(path, root) {
   const validators = new Map();
   const tests = [];
   for (const entry of await expand(suite.tests, "tests")) {
-    fields(entry, ["name", "request", "parameters", "assertions"], "test");
+    fields(entry, ["name", "request", "parameters", "assertions", "covers_test_case_ids"], "test");
     requireValue(text(entry.name) && typeof entry.request === "string", "Tests require a nonempty name and a string request");
+    if (entry.covers_test_case_ids !== undefined) {
+      requireValue(Array.isArray(entry.covers_test_case_ids) && entry.covers_test_case_ids.every(text), `${entry.name}: covers_test_case_ids must be an array of nonempty strings`);
+    }
     const slug = entry.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     requireValue(slug && !tests.some((t) => t.slug === slug), `Empty or duplicate test slug: ${entry.name}`);
     const parameters = entry.parameters ?? {};
