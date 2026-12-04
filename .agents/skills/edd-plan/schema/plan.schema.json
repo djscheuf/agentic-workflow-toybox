@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "edd/plan.schema.json",
+  "title": "edd-plan output for a single EDD iteration",
+  "type": "object",
+  "required": ["decision", "description", "hypothesized_impact", "intended_files"],
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": ["add_test", "improve_skill", "modify_tests", "no_change"],
+      "description": "The single change selected for this iteration."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Brief written explanation of the change to be made."
+    },
+    "hypothesized_impact": {
+      "type": "object",
+      "required": ["explanation"],
+      "properties": {
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Falsifiable prediction of the effect, e.g. which failures or coverage gaps should resolve."
+        },
+        "impacted_test_case_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^TC-[A-Za-z0-9][A-Za-z0-9_-]*$" },
+          "description": "Catalog test-case ids expected to be affected, when the impact can be named precisely."
+        }
+      },
+      "additionalProperties": false
+    },
+    "intended_files": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Repository-relative files edd-do may change. Must be a subset of the run's modification_scope. Must be empty when decision is no_change."
+    }
+  },
+  "additionalProperties": false
+}

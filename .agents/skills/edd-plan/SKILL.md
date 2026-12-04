@@ -3,3 +3,57 @@ name: edd-plan
 description: Reviews the current EDD state (test cases, latest eval results) for a target skill, and selects the next improvement to be made. Use at the start of every EDD refinement iteration, before edd-do.
 ---
 
+# EDD-Plan
+
+## Purpose
+Choose exactly ONE refinement action for the next EDD iteration and record it as a plan document. You plan only.
+
+## Input
+You are given a path to a plan-input JSON file, read it. Key fields:
+- `skill` — target skill folder
+- `suite` — evaluation suite config
+- `test_cases` — required test-case catalog (grouped Given/When/Then cases with `id`s like `TC-004`)
+- `baseline_results` / `baseline_summary` — latest eval metrics and per-test-case coverage map (a test-case is *covered* when its coverage entry is non-empty)
+- `modification_scope` — repo-relative paths edd-do is authorized to change
+- `plan_output` — where to write the plan JSON (next to the input file, in the run dir)
+
+Read the referenced `test_cases` catalog and `baseline_results` when the summary is not enough to decide.
+
+## Decide (in this order)
+Walk this list top-down; take the first matching rule.
+
+1. **No test-cases** → `no_change`. Report to the user that the target skill has no test-case catalog. (TC-010)
+2. **No eval suite** → `add_test`: create a suite for the target skill AND add 1 test covering 1 uncovered test-case.
+3. **ALL tests failing** → `no_change`. Report the failures to the user; do not plan changes against a broken baseline.
+4. **Some tests failing** — pick by root cause:
+   - poor agentic output → `improve_skill` (edit the skill's prompt/instructions).
+   - interpretation failure (bad fixture/harness/input data) → `modify_tests` (fix ONE fixture).
+   - llm-judge misbehavior → `modify_tests` (fix ONE test's expectations).
+5. **All tests passing, some test-cases uncovered** → `add_test` for exactly ONE uncovered test-case:
+   - prefer the lowest-numbered uncovered **deterministic** test-case.
+   - only when all deterministic cases are covered, pick one uncovered **judge** test-case.
+6. **All tests passing, all test-cases covered** → `no_change`.
+
+## Output: the plan document
+Write the plan as JSON conforming to `schema/plan.schema.json` (see `schema/plan.example.json`):
+
+- `decision` — one of `add_test`, `improve_skill`, `modify_tests`, `no_change`
+- `description` — brief explanation of the change (required on every plan).
+- `hypothesized_impact` — required for change decisions:
+  - `explanation` — falsifiable prediction (which failures/coverage gaps should resolve)
+  - `impacted_test_case_ids` — when nameable, e.g. `["TC-004"]`
+- `intended_files` — repo-relative paths edd-do may change. MUST be a subset of `modification_scope`. MUST be empty when `decision` is `no_change`.
+
+**Write the JSON to the `plan_output` path from the input file** (creating the run dir if needed). 
+
+If you cannot write files (eval harness), put the plan document in chat only.
+
+## Rules
+- ONE action per iteration. Never bundle "add two tests" or "fix fixture + prompt".
+- Never plan changes outside `modification_scope`; if the right fix is out of scope, plan `no_change` and say why.
+- Never lower an expectation to make a failure disappear — prefer `improve_skill` over weakening a test.
+- Deterministic test-cases before judge test-cases; lowest-numbered first.
+
+## References (in this folder)
+- `schema/plan.schema.json` — output contract
+- `schema/plan.example.json` — minimal valid plan
