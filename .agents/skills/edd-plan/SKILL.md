@@ -58,12 +58,17 @@ Whether written to a file or presented in chat, the plan document MUST label its
 - `Description` — the brief explanation of the change (or, for No Change, why no change is needed).
 - `Hypothesized Impact` — REQUIRED for Add Test, Improve Skill, and Modify Tests; omit for No Change.
 
+## Sentinel file
+After writing the plan JSON, write a sentinel file so the workflow can verify this run:
+- Write `edd-plan.done.json` next to the input file (the input file already lives in the run's `.process/` dir). The sentinel must not be removed after verification.
+- The sentinel follows `schema/sentinel.schema.json`; set `task` to `"edd-plan"` and `status` to `"completed"` (or `"failed"` if you could not produce a plan — still write the sentinel).
+- `verify_params` follows `schema/verify-params.schema.json`:
+  - `plan_input_path` — path to the plan-input file, relative to repo root
+  - `plan_path` — path to the plan JSON you wrote, relative to repo root
+- If you cannot write files (eval harness), skip the sentinel — chat output is the contract.
+
 ## Rules
 - ONE action per iteration. Never bundle "add two tests" or "fix fixture + prompt".
 - Never plan changes outside `modification_scope`; if the right fix is out of scope, plan `no_change` and say why.
 - Never lower an expectation to make a failure disappear — prefer `improve_skill` over weakening a test.
 - Deterministic test-cases before judge test-cases; lowest-numbered first.
-
-## References (in this folder)
-- `schema/plan.schema.json` — output contract
-- `schema/plan.example.json` — minimal valid plan

@@ -72,5 +72,14 @@
       { "type": "icontains", "value": "Improve Skill" }
     ],
     "covers_test_case_ids": ["TC-005"]
+  },
+  {
+    "name": "Happy path - plans Modify Tests when tests fail due to interpretation failures",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-failing-interpretation-failure.md",
+    "assertions": [
+      { "type": "icontains", "value": "modify_tests" },
+      { "type": "icontains", "value": "Modify Tests" }
+    ],
+    "covers_test_case_ids": ["TC-006"]
   }
 ]

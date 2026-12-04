@@ -1,0 +1,5 @@
+{
+    "plan_input_path": "path/to/.process/<run_id>/plan.input.json",
+    "plan_path": "path/to/.process/<run_id>/plan.json",
+    "decision": "add_test | improve_skill | modify_tests | no_change"
+}
