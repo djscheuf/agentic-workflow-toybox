@@ -1,0 +1,49 @@
+[
+  {
+    "name": "Happy path - plans Add Test when tests pass and cases uncovered",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.md",
+    "assertions": [
+      { "type": "icontains", "value": "Change Decision" },
+      { "type": "icontains", "value": "Add Test" }
+    ],
+    "covers_test_case_ids": ["TC-001", "TC-002"]
+  },
+  {
+    "name": "Happy path - plan includes Change Decision and Description",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.md",
+    "assertions": [
+      { "type": "icontains", "value": "Change Decision" },
+      { "type": "icontains", "value": "Description" }
+    ],
+    "covers_test_case_ids": ["TC-012"]
+  },
+  {
+    "name": "Happy path - change plan includes Hypothesized Impact",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.md",
+    "assertions": [
+      { "type": "icontains", "value": "Hypothesized Impact" }
+    ],
+    "covers_test_case_ids": ["TC-013"]
+  },
+  {
+    "name": "Happy path - plans No Change when all tests pass and all cases covered",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-covered.md",
+    "assertions": [
+      { "type": "icontains", "value": "Change Decision" },
+      { "type": "icontains", "value": "No Change" }
+    ],
+    "covers_test_case_ids": ["TC-008"]
+  },
+  {
+    "name": "Happy path - plan targets exactly one uncovered test-case",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.md",
+    "assertions": [
+      {
+        "type": "llm-rubric",
+        "value": "The plan proposes adding exactly ONE new test, and names a specific uncovered test-case (TC-003 or TC-004) that the new test would cover.",
+        "threshold": 0.7
+      }
+    ],
+    "covers_test_case_ids": ["TC-002"]
+  }
+]

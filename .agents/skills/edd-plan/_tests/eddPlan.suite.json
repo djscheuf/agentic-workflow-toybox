@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "prompt": { "file": ".agents/skills/edd-plan/_tests/prompt.md" },
+  "models": [{ "id": "swe-2" }],
+  "judge": { "id": "swe-2" },
+  "execution": { "max_concurrency": 4, "timeout_seconds": 600 },
+  "tests": [
+    { "file": ".agents/skills/edd-plan/_tests/tests.happy-path.json" }
+  ]
+}
