@@ -1,0 +1,308 @@
+[
+  {
+    "group": "Happy Path",
+    "tests": [
+      {
+        "id": "TC-001",
+        "description": "Any valid analysis output produces a fully scored, schema-conformant grade",
+        "given": ["Any valid analysis output"],
+        "when": "the analysis grader scores the analysis against the rubric",
+        "then": [
+          "Scores are produced on all fields",
+          "All scores are 3 or less",
+          "All scores provide reasoning",
+          "The output matches the analysis-grade schema"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Goal Rubric",
+    "tests": [
+      {
+        "id": "TC-002",
+        "description": "Analysis missing goal scores 0 on Goal",
+        "given": ["Analysis is missing a goal"],
+        "when": "the analysis grader scores the Goal dimension",
+        "then": [
+          "Goal score is 0",
+          "Reasoning explains the missing goal",
+          "Recommendation suggests adding a goal with specific user and business value declared"
+        ]
+      },
+      {
+        "id": "TC-003",
+        "description": "Analysis with vague or generic goal scores 1 on Goal",
+        "given": ["Analysis has a vague or generic goal"],
+        "when": "the analysis grader scores the Goal dimension",
+        "then": [
+          "Goal score is 1",
+          "Reasoning explains the vagueness",
+          "Recommendation suggests clarifying the goal with specific user and business value declared"
+        ]
+      },
+      {
+        "id": "TC-004",
+        "description": "Analysis with clear goal tied to a persona scores 2 on Goal",
+        "given": ["Analysis has a clear goal tied to a persona"],
+        "when": "the analysis grader scores the Goal dimension",
+        "then": [
+          "Goal score is 2",
+          "Reasoning explains the goal is clear but could be more specific",
+          "Recommendation suggests making the goal more specific and measurable in business value"
+        ]
+      },
+      {
+        "id": "TC-005",
+        "description": "Analysis with specific, measurable, observable goal scores 3 on Goal",
+        "given": ["Analysis has a specific, measurable, observable goal"],
+        "when": "the analysis grader scores the Goal dimension",
+        "then": [
+          "Goal score is 3",
+          "Reasoning explains the goal is specific, measurable, and observable",
+          "No recommendation is needed"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Scope Rubric",
+    "tests": [
+      {
+        "id": "TC-006",
+        "description": "Analysis with multi-system spanning scope scores 0 on Scope",
+        "given": ["Analysis has a multi-system spanning scope"],
+        "when": "the analysis grader scores the Scope dimension",
+        "then": [
+          "Scope score is 0",
+          "Reasoning explains unbounded scope",
+          "Recommendation suggests narrowing scope to cover components necessary for the vertical slice"
+        ]
+      },
+      {
+        "id": "TC-007",
+        "description": "Analysis with partially bounded scope scores 1 on Scope",
+        "given": ["Analysis has a partially bounded scope, covering some layers but not enough to complete the vertical slice"],
+        "when": "the analysis grader scores the Scope dimension",
+        "then": [
+          "Scope score is 1",
+          "Reasoning explains partial bounded scope",
+          "Recommendation suggests completing the vertical slice with missing components"
+        ]
+      },
+      {
+        "id": "TC-008",
+        "description": "Analysis with clear and bounded scope scores 2 on Scope",
+        "given": ["Analysis has a clear and bounded scope"],
+        "when": "the analysis grader scores the Scope dimension",
+        "then": [
+          "Scope score is 2",
+          "Reasoning explains the scope is clear and bounded",
+          "Recommendation suggests adding more detail to the scope, like covering non-functional needs or validation rules"
+        ]
+      },
+      {
+        "id": "TC-009",
+        "description": "Analysis with precisely bounded scope scores 3 on Scope",
+        "given": ["Analysis has a precisely bounded scope"],
+        "when": "the analysis grader scores the Scope dimension",
+        "then": [
+          "Scope score is 3",
+          "Reasoning explains the scope is precisely bounded with proper support for the vertical slice",
+          "No recommendation is needed"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Acceptance Criteria Rubric",
+    "tests": [
+      {
+        "id": "TC-010",
+        "description": "Analysis missing acceptance criteria scores 0 on AC",
+        "given": ["Analysis is missing acceptance criteria"],
+        "when": "the analysis grader scores the Acceptance Criteria dimension",
+        "then": [
+          "AC score is 0",
+          "Reasoning explains missing acceptance criteria",
+          "Recommendation suggests providing specific, testable acceptance criteria including happy path, negative cases, and edge cases"
+        ]
+      },
+      {
+        "id": "TC-011",
+        "description": "Analysis with vague acceptance criteria scores 0 on AC",
+        "given": ["Analysis has vague acceptance criteria"],
+        "when": "the analysis grader scores the Acceptance Criteria dimension",
+        "then": [
+          "AC score is 0",
+          "Reasoning explains acceptance criteria are vague and untestable",
+          "Recommendation suggests providing specific, testable acceptance criteria including happy path, negative cases, and edge cases"
+        ]
+      },
+      {
+        "id": "TC-012",
+        "description": "Analysis with incomplete acceptance criteria scores 1 on AC",
+        "given": ["Analysis has incomplete acceptance criteria, such as missing cases or cases unconnected from user need"],
+        "when": "the analysis grader scores the Acceptance Criteria dimension",
+        "then": [
+          "AC score is 1",
+          "Reasoning explains incomplete acceptance criteria",
+          "Recommendation suggests adding more comprehensive acceptance criteria tied to user need in given-when-then format"
+        ]
+      },
+      {
+        "id": "TC-013",
+        "description": "Analysis with AC mixing implementation details with requirements scores 1 on AC",
+        "given": ["Analysis has acceptance criteria that mix implementation details with requirements"],
+        "when": "the analysis grader scores the Acceptance Criteria dimension",
+        "then": [
+          "AC score is 1",
+          "Reasoning explains acceptance criteria mix implementation details with requirements",
+          "Recommendation suggests focusing on what the user can do, not how the system does it"
+        ]
+      },
+      {
+        "id": "TC-014",
+        "description": "Analysis with some clear, testable but not comprehensive AC scores 2 on AC",
+        "given": ["Analysis has some clear, testable acceptance criteria that are not comprehensive"],
+        "when": "the analysis grader scores the Acceptance Criteria dimension",
+        "then": [
+          "AC score is 2",
+          "Reasoning explains acceptance criteria are clear and testable but not comprehensive, possibly missing edge cases or business rules",
+          "Recommendation suggests adding more comprehensive acceptance criteria, including edge cases and business rules"
+        ]
+      },
+      {
+        "id": "TC-015",
+        "description": "Analysis with precise, testable, comprehensive AC scores 3 on AC",
+        "given": ["Analysis has precise, testable, comprehensive acceptance criteria"],
+        "when": "the analysis grader scores the Acceptance Criteria dimension",
+        "then": [
+          "AC score is 3",
+          "Reasoning explains the AC is comprehensive, testable, and covers happy path, edge cases, and business rules",
+          "No recommendation is needed"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Format Rubric",
+    "tests": [
+      {
+        "id": "TC-016",
+        "description": "Analysis with missing story structure scores 0 on Story Format",
+        "given": ["Analysis has missing story structure"],
+        "when": "the analysis grader scores the Story Format dimension",
+        "then": [
+          "Story score is 0",
+          "Reasoning explains story is incoherent, lacking a clear actor or intent",
+          "Recommendation suggests providing a clear, structured story with So That, As a, and I want to format"
+        ]
+      },
+      {
+        "id": "TC-017",
+        "description": "Analysis with incoherent story scores 0 on Story Format",
+        "given": ["Analysis has an incoherent story"],
+        "when": "the analysis grader scores the Story Format dimension",
+        "then": [
+          "Story score is 0",
+          "Reasoning explains story is incoherent, lacking a clear actor or intent",
+          "Recommendation suggests providing a clear, structured story with So That, As a, and I want to format"
+        ]
+      },
+      {
+        "id": "TC-018",
+        "description": "Analysis with structured but poorly articulated story scores 1 on Story Format",
+        "given": ["Analysis has a structured but poorly articulated story, with a muddled or unclear business goal, persona, or intended outcome"],
+        "when": "the analysis grader scores the Story Format dimension",
+        "then": [
+          "Story score is 1",
+          "Reasoning explains story is structured but poorly articulated",
+          "Recommendation suggests improving articulation by clarifying target persona, a measurable outcome, and a clear business value"
+        ]
+      },
+      {
+        "id": "TC-019",
+        "description": "Analysis with well-structured and clear story scores 2 on Story Format",
+        "given": ["Analysis has a well-structured and clear story"],
+        "when": "the analysis grader scores the Story Format dimension",
+        "then": [
+          "Story score is 2",
+          "Reasoning explains story is well-structured and clear but could be more compelling",
+          "Recommendation suggests making the story more compelling by leading with the business goal, for a specific persona, or to achieve a specific, measurable outcome"
+        ]
+      },
+      {
+        "id": "TC-020",
+        "description": "Analysis with precise and compelling story scores 3 on Story Format",
+        "given": ["Analysis has a precise and compelling story"],
+        "when": "the analysis grader scores the Story Format dimension",
+        "then": [
+          "Story score is 3",
+          "Reasoning explains story is clear and compelling, leading with the story goal, for a specific persona, to achieve a specific outcome",
+          "No recommendation is needed"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Dependencies Rubric",
+    "tests": [
+      {
+        "id": "TC-021",
+        "description": "Analysis with unresolved external dependency scores 0 on Dependencies",
+        "given": ["Analysis has an unresolved external dependency"],
+        "when": "the analysis grader scores the Dependencies dimension",
+        "then": [
+          "Dependency score is 0",
+          "Reasoning explains story has unresolved external dependencies",
+          "Recommendation suggests resolving external dependencies"
+        ]
+      },
+      {
+        "id": "TC-022",
+        "description": "Analysis with documented but unresolved dependency scores 1 on Dependencies",
+        "given": ["Analysis has dependencies that are documented but not resolved"],
+        "when": "the analysis grader scores the Dependencies dimension",
+        "then": [
+          "Dependency score is 1",
+          "Reasoning explains story has dependencies that are documented but not resolved",
+          "Recommendation suggests resolving the dependencies"
+        ]
+      },
+      {
+        "id": "TC-023",
+        "description": "Analysis with no external dependencies scores 2 on Dependencies",
+        "given": ["Analysis has no external dependencies"],
+        "when": "the analysis grader scores the Dependencies dimension",
+        "then": [
+          "Dependency score is 2",
+          "Reasoning explains story has no external dependencies",
+          "No recommendation is needed"
+        ]
+      },
+      {
+        "id": "TC-024",
+        "description": "Analysis with documented and resolved dependency scores 3 on Dependencies",
+        "given": ["Analysis has dependencies that are documented and resolved"],
+        "when": "the analysis grader scores the Dependencies dimension",
+        "then": [
+          "Dependency score is 3",
+          "Reasoning explains story has dependencies that are documented and resolved",
+          "No recommendation is needed"
+        ]
+      },
+      {
+        "id": "TC-025",
+        "description": "Analysis that is fully autonomous scores 3 on Dependencies",
+        "given": ["Analysis is fully autonomous — all dependencies identified and in scope for the story"],
+        "when": "the analysis grader scores the Dependencies dimension",
+        "then": [
+          "Dependency score is 3",
+          "Reasoning explains story is fully autonomous",
+          "No recommendation is needed"
+        ]
+      }
+    ]
+  }
+]
