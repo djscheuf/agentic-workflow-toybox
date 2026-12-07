@@ -1,0 +1,6 @@
+{
+  "max_iterations": 5,
+  "max_total_seconds": 14400,
+  "max_total_tokens": 2000000,
+  "state_root": ".process/edd-loop"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "edd-loop/loop-config.schema.json",
+  "title": "EDD loop configuration",
+  "type": "object",
+  "required": ["max_iterations", "max_total_seconds", "max_total_tokens", "state_root"],
+  "properties": {
+    "max_iterations": { "type": "integer", "minimum": 1 },
+    "max_total_seconds": { "type": "integer", "minimum": 1, "description": "Wall-clock budget for the whole loop." },
+    "max_total_tokens": { "type": "integer", "minimum": 1, "description": "Token budget across all EDD runs and wobble-check evals." },
+    "state_root": { "type": "string", "minLength": 1, "description": "Repository-relative root for loop state. Each loop gets <state_root>/<loop_id>/." },
+    "loop_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$" },
+    "iteration_limits": {
+      "type": "object",
+      "description": "Optional replacement for the EDD config's per-run limits, set by the human.",
+      "properties": {
+        "max_seconds": { "type": "integer", "minimum": 1 },
+        "max_tokens": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
