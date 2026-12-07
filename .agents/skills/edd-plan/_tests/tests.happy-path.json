@@ -83,6 +83,15 @@
     "covers_test_case_ids": ["TC-006"]
   },
   {
+    "name": "Happy path - plans Modify Tests when tests fail due to llm-judge misbehavior",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-failing-judge-misbehavior.md",
+    "assertions": [
+      { "type": "icontains", "value": "modify_tests" },
+      { "type": "icontains", "value": "Modify Tests" }
+    ],
+    "covers_test_case_ids": ["TC-007"]
+  },
+  {
     "name": "Happy path - plans to create a test-suite and add one test when no test-suite exists",
     "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-no-suite.md",
     "assertions": [
@@ -90,5 +99,23 @@
       { "type": "icontains", "value": "suite" }
     ],
     "covers_test_case_ids": ["TC-009"]
+  },
+  {
+    "name": "Happy path - plans No Change and reports no test-cases when the skill has no test-cases",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-no-test-cases.md",
+    "assertions": [
+      { "type": "icontains", "value": "no_change" },
+      { "type": "icontains", "value": "no test-cases" }
+    ],
+    "covers_test_case_ids": ["TC-010"]
+  },
+  {
+    "name": "Happy path - plans No Change and reports the failures when all tests are failing",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-all-failing.md",
+    "assertions": [
+      { "type": "icontains", "value": "no_change" },
+      { "type": "icontains", "value": "failing" }
+    ],
+    "covers_test_case_ids": ["TC-011"]
   }
 ]
