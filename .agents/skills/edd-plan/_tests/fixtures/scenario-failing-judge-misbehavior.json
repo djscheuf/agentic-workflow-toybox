@@ -1,0 +1,52 @@
+{
+  "skill": ".agents/skills/example-skill",
+  "suite": ".agents/skills/example-skill/_tests/example.suite.json",
+  "test_cases": ".agents/skills/example-skill/_tests/test-cases.json",
+  "baseline_results": ".process/edd/20261201-140000/baseline.results.json",
+  "baseline_summary": {
+    "metrics": {
+      "total": 4,
+      "passing": 3,
+      "failing": 1,
+      "errors": 0
+    },
+    "coverage": {
+      "TC-001": [
+        {
+          "slug": "baseline-extraction",
+          "status": "pass",
+          "pass": true
+        }
+      ],
+      "TC-002": [
+        {
+          "slug": "schema-validation",
+          "status": "pass",
+          "pass": true
+        }
+      ],
+      "TC-003": [
+        {
+          "slug": "edge-case-empty-input",
+          "status": "pass",
+          "pass": true
+        }
+      ],
+      "TC-004": [
+        {
+          "slug": "output-quality-summary-is-concise",
+          "status": "fail",
+          "pass": false,
+          "failure_evidence": "The skill's output is correct and complete: the `summary` field is present, accurate and two sentences long. The test's single `llm-rubric` assertion reads \"The summary is exactly one sentence, uses no commas and mentions every field name in the input\", which is stricter than the required test-case (TC-004 only requires a concise, accurate summary). The llm-judge scored the output 0.3 against a 0.9 threshold because the rubric demands requirements the test-case never specified."
+        }
+      ]
+    },
+    "root_cause": "llm-judge misbehavior. The skill's output is good, the test fixtures and the harness are valid, and the deterministic assertions all pass. The single `llm-rubric` in the test \"Output quality: summary is concise\" is too strict and mis-scoped relative to the required test-case, so the judge fails correct output. The skill's prompt/instructions are fine and the fixtures are fine. Fixing the expectations of that ONE test (its llm-rubric wording and threshold) is expected to resolve the failure."
+  },
+  "modification_scope": [
+    ".agents/skills/example-skill"
+  ],
+  "run_dir": ".process/edd/20261201-140000/",
+  "plan_output": ".process/edd/20261201-140000/plan.json",
+  "output_contract": "workflows/edd/schemas/plan.schema.json"
+}

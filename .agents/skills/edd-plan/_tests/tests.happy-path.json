@@ -1,7 +1,7 @@
 [
   {
     "name": "Happy path - plans Add Test when tests pass and cases uncovered",
-    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.md",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.json",
     "assertions": [
       { "type": "icontains", "value": "decision" },
       { "type": "icontains", "value": "add_test" }
@@ -10,7 +10,7 @@
   },
   {
     "name": "Happy path - plan includes Change Decision and Description",
-    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.md",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.json",
     "assertions": [
       { "type": "icontains", "value": "Change Decision" },
       { "type": "icontains", "value": "Description" }
@@ -19,7 +19,7 @@
   },
   {
     "name": "Happy path - change plan includes Hypothesized Impact",
-    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.md",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.json",
     "assertions": [
       { "type": "icontains", "value": "Hypothesized Impact" }
     ],
@@ -27,7 +27,7 @@
   },
   {
     "name": "Happy path - plans No Change when all tests pass and all cases covered",
-    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-covered.md",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-covered.json",
     "assertions": [
       { "type": "icontains", "value": "Change Decision" },
       { "type": "icontains", "value": "No Change" }
@@ -36,7 +36,7 @@
   },
   {
     "name": "Happy path - plan targets exactly one uncovered test-case",
-    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.md",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.json",
     "assertions": [
       {
         "type": "llm-rubric",
@@ -48,7 +48,7 @@
   },
   {
     "name": "Happy path - plans deterministic uncovered test-case before judge test-cases",
-    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-mixed-uncovered.md",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-mixed-uncovered.json",
     "assertions": [
       { "type": "icontains", "value": "add_test" },
       { "type": "icontains", "value": "TC-004" }
@@ -57,7 +57,7 @@
   },
   {
     "name": "Happy path - plans judge test-case once all deterministic test-cases are covered",
-    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-judge-only-uncovered.md",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-judge-only-uncovered.json",
     "assertions": [
       { "type": "icontains", "value": "add_test" },
       { "type": "icontains", "value": "TC-007" }
@@ -66,7 +66,7 @@
   },
   {
     "name": "Happy path - plans Improve Skill when tests fail due to poor agentic output",
-    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-failing-poor-agentic-output.md",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-failing-poor-agentic-output.json",
     "assertions": [
       { "type": "icontains", "value": "improve_skill" },
       { "type": "icontains", "value": "Improve Skill" }
@@ -75,7 +75,7 @@
   },
   {
     "name": "Happy path - plans Modify Tests when tests fail due to interpretation failures",
-    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-failing-interpretation-failure.md",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-failing-interpretation-failure.json",
     "assertions": [
       { "type": "icontains", "value": "modify_tests" },
       { "type": "icontains", "value": "Modify Tests" }
@@ -84,7 +84,7 @@
   },
   {
     "name": "Happy path - plans Modify Tests when tests fail due to llm-judge misbehavior",
-    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-failing-judge-misbehavior.md",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-failing-judge-misbehavior.json",
     "assertions": [
       { "type": "icontains", "value": "modify_tests" },
       { "type": "icontains", "value": "Modify Tests" }
@@ -93,7 +93,7 @@
   },
   {
     "name": "Happy path - plans to create a test-suite and add one test when no test-suite exists",
-    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-no-suite.md",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-no-suite.json",
     "assertions": [
       { "type": "icontains", "value": "add_test" },
       { "type": "icontains", "value": "suite" }
@@ -102,7 +102,7 @@
   },
   {
     "name": "Happy path - plans No Change and reports no test-cases when the skill has no test-cases",
-    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-no-test-cases.md",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-no-test-cases.json",
     "assertions": [
       { "type": "icontains", "value": "no_change" },
       { "type": "icontains", "value": "no test-cases" }
@@ -111,7 +111,7 @@
   },
   {
     "name": "Happy path - plans No Change and reports the failures when all tests are failing",
-    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-all-failing.md",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-all-failing.json",
     "assertions": [
       { "type": "icontains", "value": "no_change" },
       { "type": "icontains", "value": "failing" }

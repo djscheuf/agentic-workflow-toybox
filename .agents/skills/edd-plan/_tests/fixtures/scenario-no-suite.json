@@ -1,0 +1,26 @@
+{
+  "skill": ".agents/skills/example-skill",
+  "suite": null,
+  "test_cases": ".agents/skills/example-skill/_tests/test-cases.json",
+  "baseline_results": null,
+  "baseline_summary": {
+    "metrics": {
+      "total": 0,
+      "passing": 0,
+      "failing": 0,
+      "errors": 0
+    },
+    "coverage": {
+      "TC-001": [],
+      "TC-002": [],
+      "TC-003": []
+    },
+    "note": "There is NO test-suite for this skill, so there are no evaluation results. The skill has test-cases, but NO test-suite exists. NO required test-cases are covered. Uncovered deterministic test-cases: TC-001, TC-002 and TC-003."
+  },
+  "modification_scope": [
+    ".agents/skills/example-skill"
+  ],
+  "run_dir": ".process/edd/20261201-150000/",
+  "plan_output": ".process/edd/20261201-150000/plan.json",
+  "output_contract": "workflows/edd/schemas/plan.schema.json"
+}

@@ -1,0 +1,22 @@
+{
+  "skill": ".agents/skills/example-skill",
+  "suite": null,
+  "test_cases": null,
+  "baseline_results": null,
+  "baseline_summary": {
+    "metrics": {
+      "total": 0,
+      "passing": 0,
+      "failing": 0,
+      "errors": 0
+    },
+    "coverage": {},
+    "note": "There are NO test-cases defined for this skill. There is no required test-case catalog, so no coverage can be assessed. There are NO test-cases for this skill, so there is nothing to evaluate against."
+  },
+  "modification_scope": [
+    ".agents/skills/example-skill"
+  ],
+  "run_dir": ".process/edd/20261201-160000/",
+  "plan_output": ".process/edd/20261201-160000/plan.json",
+  "output_contract": "workflows/edd/schemas/plan.schema.json"
+}

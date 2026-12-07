@@ -1,0 +1,54 @@
+{
+  "skill": ".agents/skills/example-skill",
+  "suite": ".agents/skills/example-skill/_tests/example.suite.json",
+  "test_cases": ".agents/skills/example-skill/_tests/test-cases.json",
+  "baseline_results": ".process/edd/20261201-120000/baseline.results.json",
+  "baseline_summary": {
+    "metrics": {
+      "total": 4,
+      "passing": 0,
+      "failing": 4,
+      "errors": 0
+    },
+    "coverage": {
+      "TC-001": [
+        {
+          "slug": "baseline-extraction",
+          "status": "fail",
+          "pass": false,
+          "failure_evidence": "The skill produced no output for the baseline input."
+        }
+      ],
+      "TC-002": [
+        {
+          "slug": "schema-validation",
+          "status": "fail",
+          "pass": false,
+          "failure_evidence": "The skill produced no output, so the schema check could not pass."
+        }
+      ],
+      "TC-003": [
+        {
+          "slug": "edge-case-empty-input",
+          "status": "fail",
+          "pass": false,
+          "failure_evidence": "The skill produced no output for the empty input."
+        }
+      ],
+      "TC-004": [
+        {
+          "slug": "edge-case-malformed-input",
+          "status": "fail",
+          "pass": false,
+          "failure_evidence": "The skill produced no output for the malformed input."
+        }
+      ]
+    }
+  },
+  "modification_scope": [
+    ".agents/skills/example-skill"
+  ],
+  "run_dir": ".process/edd/20261201-120000/",
+  "plan_output": ".process/edd/20261201-120000/plan.json",
+  "output_contract": "workflows/edd/schemas/plan.schema.json"
+}
