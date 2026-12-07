@@ -3,9 +3,10 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, writeFile, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { execFileSync } from "node:child_process";
 
 import { runLoop, resultTokens } from "./loop.mjs";
-import { inScope } from "./lib/git.mjs";
+import { inScope, commitFiles } from "./lib/git.mjs";
 
 const SUITE = "skill/_tests/a.suite.json";
 const report = (statuses, tokens = 10) => ({
@@ -57,6 +58,39 @@ test("inScope matches exact entries and directory prefixes only", () => {
   assert.equal(inScope("skill/a.md", ["skill/"]), true);
   assert.equal(inScope("skill2/a.md", ["skill/"]), false);
   assert.equal(inScope("skill/a.md", ["skill/a.md"]), true);
+});
+
+test("inScope rejects traversal, absolute and escaping paths", () => {
+  assert.equal(inScope("skill/../other/x.md", ["skill/"]), false);
+  assert.equal(inScope("/abs/skill/x.md", ["skill/"]), false);
+  assert.equal(inScope("../skill/x.md", ["skill/"]), false);
+  assert.equal(inScope("./skill/x.md", ["skill/"]), true);
+});
+
+test("commitFiles commits only the given paths, leaving other staged and dirty work alone", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "edd-git-"));
+  const sh = (...a) => execFileSync("git", a, { cwd: dir, encoding: "utf8" }).trim();
+  sh("init", "-q"); sh("config", "user.email", "t@t"); sh("config", "user.name", "t");
+  await mkdir(join(dir, "skill"));
+  await mkdir(join(dir, "other"));
+  await writeFile(join(dir, "skill/a.md"), "1");
+  await writeFile(join(dir, "other/b.md"), "1");
+  sh("add", "."); sh("commit", "-qm", "init");
+  await writeFile(join(dir, "skill/a.md"), "2");
+  await writeFile(join(dir, "skill/new.md"), "n");
+  await writeFile(join(dir, "other/b.md"), "2");
+  await writeFile(join(dir, "other/staged.md"), "s");
+  sh("add", "other/staged.md");
+  commitFiles(dir, ["skill/a.md", "skill/new.md"], "edd(x): y");
+  assert.deepEqual(sh("show", "--name-only", "--format=", "HEAD").split("\n").sort(), ["skill/a.md", "skill/new.md"]);
+  assert.match(sh("status", "--porcelain"), /M other\/b\.md/);
+  assert.match(sh("status", "--porcelain"), /A  other\/staged\.md/);
+});
+
+test("the loop commits only in-scope files from the declared changes", async () => {
+  const t = await setup({ scripts: [good({ changes: ["skill/a.md", "skill/../other/x.md", "other/y.md"] })], loopOverrides: { max_iterations: 1 } });
+  await t.run();
+  assert.deepEqual(t.commits[0].files, ["skill/a.md"]);
 });
 
 test("resultTokens sums eval and agent usage", () => {
