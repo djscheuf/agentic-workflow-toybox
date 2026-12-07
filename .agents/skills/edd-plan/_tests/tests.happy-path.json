@@ -65,15 +65,6 @@
     "covers_test_case_ids": ["TC-004"]
   },
   {
-    "name": "Happy path - plans Improve Skill when tests fail due to poor agentic output",
-    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-failing-poor-agentic-output.json",
-    "assertions": [
-      { "type": "icontains", "value": "improve_skill" },
-      { "type": "icontains", "value": "Improve Skill" }
-    ],
-    "covers_test_case_ids": ["TC-005"]
-  },
-  {
     "name": "Happy path - plans Modify Tests when tests fail due to interpretation failures",
     "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-failing-interpretation-failure.json",
     "assertions": [

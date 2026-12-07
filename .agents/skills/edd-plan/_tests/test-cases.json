@@ -80,14 +80,27 @@
     "tests": [
       {
         "id": "TC-005",
-        "description": "Tests failing due to poor agentic output plan a skill modification",
+        "description": "Deterministic tests failing due to poor agentic output plan a skill modification",
         "given": [
-          "some tests are failing",
+          "some deterministic tests are failing",
           "those tests are failing due to poor Agentic Output"
         ],
         "when": "planning an EDD iteration",
         "then": [
           "plan to modify the skill to fix the failing tests"
+        ]
+      },
+      {
+        "id": "TC-014",
+        "description": "Judge tests failing due to poor agentic output plan a skill modification that does not repeat judge test logic",
+        "given": [
+          "some judge tests are failing",
+          "those tests are failing due to poor Agentic Output"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "plan to modify the skill to improve the output quality",
+          "the skill modification does NOT repeat the judge test logic"
         ]
       }
     ]
@@ -117,6 +130,41 @@
         "when": "planning an EDD iteration",
         "then": [
           "plan to modify 1 Test to align quality expectations with the expected conditions"
+        ]
+      },
+      {
+        "id": "TC-015",
+        "description": "Missing output-schema checks plan a new schema test",
+        "given": [
+          "NO existing tests that check Output Schema"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "plan to add a test that checks the output schema"
+        ]
+      },
+      {
+        "id": "TC-016",
+        "description": "Passing suite with only permissive checks plans a detailed output test",
+        "given": [
+          "ALL tests are passing",
+          "all tests are permissive checks"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "plan to add a test that checks output in detail"
+        ]
+      },
+      {
+        "id": "TC-017",
+        "description": "Passing suite with mixed permissive and detailed checks plans a judge test based on test-case criteria",
+        "given": [
+          "ALL tests are passing",
+          "all tests are a mix of permissive, and detailed deterministic checks"
+        ],
+        "when": "planning an EDD iteration",
+        "then": [
+          "plan to add a test that judges output quality based on the criteria defined in the test-cases"
         ]
       }
     ]

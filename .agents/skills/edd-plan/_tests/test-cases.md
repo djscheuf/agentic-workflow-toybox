@@ -32,10 +32,16 @@ WHEN planning an EDD interation
 THEN plan to add A test for ONE uncovered JUDGE test-case.
 
 ## Plan for Modify Skill
-Given some tests are failing
+Given some deterministic tests are failing
 AND those tests are failing due to poor Agentic Output
 WHen planning an EDD iteraction
 THEN plan to modify the skill to fix the failing tests
+
+Given some judge tests are failing
+AND those tests are failing due to poor Agentic Output
+WHen planning an EDD iteraction
+THEN plan to modify the skill to improve the output quality
+AND the skill modification does NOT repeat the judge test logic.
 
 ## Plan for Modify Tests
 Given some tests are failing
@@ -47,6 +53,20 @@ Given some tests are failing
 AND those tests are failing due to llm-judge mis-behaviors
 WHEn planning an EDD iteraction
 Then plan to modify 1 Test to align quality expectations with the expected conditions.
+
+GIVEN NO existing tests that check Output Schema
+WHEN planning an EDD iteration
+THEN plan to add a test that checks the output schema
+
+Given ALL Tests are passing
+AND All test are permissive checks
+WHEN planning an EDD iteration
+THEN plan to add a test that check output in Detail
+
+Given ALL Tests are passing
+AND All tests are mix of permissive, and detailed deterministic checks
+WHEN planning an EDD iteration
+THEN plan to add a test that judges output quality based on the criteria defined in the test-cases.
 
 ## Plan for NO-Change
 Given ALL tests are passing
