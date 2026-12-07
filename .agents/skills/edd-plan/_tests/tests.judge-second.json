@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Happy path - plans judge test-case once all deterministic test-cases are covered",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-judge-only-uncovered.json",
+    "assertions": [
+      { "type": "icontains", "value": "add_test" },
+      { "type": "icontains", "value": "TC-007" }
+    ],
+    "covers_test_case_ids": ["TC-004"]
+  }
+]

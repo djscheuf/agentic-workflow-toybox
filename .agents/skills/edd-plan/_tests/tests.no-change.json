@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Happy path - plans No Change when all tests pass and all cases covered",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-covered.json",
+    "assertions": [
+      { "type": "icontains", "value": "Change Decision" },
+      { "type": "icontains", "value": "No Change" }
+    ],
+    "covers_test_case_ids": ["TC-008"]
+  }
+]

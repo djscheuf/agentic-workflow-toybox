@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Happy path - plans No Change and reports no test-cases when the skill has no test-cases",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-no-test-cases.json",
+    "assertions": [
+      { "type": "icontains", "value": "no_change" },
+      { "type": "icontains", "value": "no test-cases" }
+    ],
+    "covers_test_case_ids": ["TC-010"]
+  }
+]

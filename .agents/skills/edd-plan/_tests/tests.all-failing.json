@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Happy path - plans No Change and reports the failures when all tests are failing",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-all-failing.json",
+    "assertions": [
+      { "type": "icontains", "value": "no_change" },
+      { "type": "icontains", "value": "failing" }
+    ],
+    "covers_test_case_ids": ["TC-011"]
+  }
+]

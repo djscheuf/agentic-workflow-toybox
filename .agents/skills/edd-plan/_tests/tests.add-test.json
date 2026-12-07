@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Happy path - plans Add Test when tests pass and cases uncovered",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.json",
+    "assertions": [
+      { "type": "icontains", "value": "decision" },
+      { "type": "icontains", "value": "add_test" }
+    ],
+    "covers_test_case_ids": ["TC-001", "TC-002"]
+  },
+  {
+    "name": "Happy path - plan targets exactly one uncovered test-case",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.json",
+    "assertions": [
+      {
+        "type": "llm-rubric",
+        "value": "The plan proposes adding exactly ONE new test, and names a specific uncovered test-case (TC-003 or TC-004) that the new test would cover.",
+        "threshold": 0.7
+      }
+    ],
+    "covers_test_case_ids": ["TC-002"]
+  }
+]

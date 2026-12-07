@@ -5,6 +5,15 @@
   "judge": { "id": "swe-2" },
   "execution": { "max_concurrency": 4, "timeout_seconds": 600 },
   "tests": [
-    { "file": ".agents/skills/edd-plan/_tests/tests.happy-path.json" }
+    { "file": ".agents/skills/edd-plan/_tests/tests.add-test.json" },
+    { "file": ".agents/skills/edd-plan/_tests/tests.deterministic-first.json" },
+    { "file": ".agents/skills/edd-plan/_tests/tests.judge-second.json" },
+    { "file": ".agents/skills/edd-plan/_tests/tests.modify-skill.json" },
+    { "file": ".agents/skills/edd-plan/_tests/tests.modify-tests.json" },
+    { "file": ".agents/skills/edd-plan/_tests/tests.no-change.json" },
+    { "file": ".agents/skills/edd-plan/_tests/tests.no-test-suite.json" },
+    { "file": ".agents/skills/edd-plan/_tests/tests.no-test-cases.json" },
+    { "file": ".agents/skills/edd-plan/_tests/tests.all-failing.json" },
+    { "file": ".agents/skills/edd-plan/_tests/tests.universal.json" }
   ]
 }

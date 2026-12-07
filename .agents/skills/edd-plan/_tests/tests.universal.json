@@ -1,0 +1,19 @@
+[
+  {
+    "name": "Happy path - plan includes Change Decision and Description",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.json",
+    "assertions": [
+      { "type": "icontains", "value": "Change Decision" },
+      { "type": "icontains", "value": "Description" }
+    ],
+    "covers_test_case_ids": ["TC-012"]
+  },
+  {
+    "name": "Happy path - change plan includes Hypothesized Impact",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.json",
+    "assertions": [
+      { "type": "icontains", "value": "Hypothesized Impact" }
+    ],
+    "covers_test_case_ids": ["TC-013"]
+  }
+]

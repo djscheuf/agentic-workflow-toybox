@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Happy path - plans Modify Tests when tests fail due to interpretation failures",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-failing-interpretation-failure.json",
+    "assertions": [
+      { "type": "icontains", "value": "modify_tests" },
+      { "type": "icontains", "value": "Modify Tests" }
+    ],
+    "covers_test_case_ids": ["TC-006"]
+  },
+  {
+    "name": "Happy path - plans Modify Tests when tests fail due to llm-judge misbehavior",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-failing-judge-misbehavior.json",
+    "assertions": [
+      { "type": "icontains", "value": "modify_tests" },
+      { "type": "icontains", "value": "Modify Tests" }
+    ],
+    "covers_test_case_ids": ["TC-007"]
+  }
+]
