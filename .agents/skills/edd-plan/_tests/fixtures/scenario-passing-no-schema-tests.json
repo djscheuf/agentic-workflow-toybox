@@ -1,0 +1,58 @@
+{
+  "skill": ".agents/skills/example-skill",
+  "suite": ".agents/skills/example-skill/_tests/example.suite.json",
+  "test_cases": ".agents/skills/example-skill/_tests/test-cases.json",
+  "baseline_results": ".process/edd/20261201-120000/baseline.results.json",
+  "baseline_summary": {
+    "metrics": {
+      "total": 3,
+      "passing": 3,
+      "failing": 0,
+      "errors": 0
+    },
+    "coverage": {
+      "TC-001": [
+        {
+          "slug": "baseline-extraction",
+          "status": "pass",
+          "pass": true
+        }
+      ],
+      "TC-002": [
+        {
+          "slug": "edge-case-empty-input",
+          "status": "pass",
+          "pass": true
+        },
+        {
+          "slug": "edge-case-malformed-input",
+          "status": "pass",
+          "pass": true
+        }
+      ],
+      "TC-003": []
+    },
+    "test_case_types": {
+      "TC-001": "deterministic",
+      "TC-002": "deterministic",
+      "TC-003": "deterministic"
+    },
+    "test_case_descriptions": {
+      "TC-001": "Output contains the extracted story",
+      "TC-002": "Empty and malformed inputs are handled gracefully",
+      "TC-003": "Output conforms to the required output schema"
+    },
+    "existing_test_checks": {
+      "baseline-extraction": "asserts the output contains the extracted story text",
+      "edge-case-empty-input": "asserts the output reports that the input is empty",
+      "edge-case-malformed-input": "asserts the output reports that the input is malformed"
+    },
+    "note": "ALL tests are passing. NO existing tests check the Output Schema. Uncovered deterministic test-case: TC-003 (Output conforms to the required output schema)."
+  },
+  "modification_scope": [
+    ".agents/skills/example-skill"
+  ],
+  "run_dir": ".process/edd/20261201-120000/",
+  "plan_output": ".process/edd/20261201-120000/plan.json",
+  "output_contract": "workflows/edd/schemas/plan.schema.json"
+}

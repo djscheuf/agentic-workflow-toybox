@@ -34,5 +34,14 @@
       { "type": "icontains", "value": "detail" }
     ],
     "covers_test_case_ids": ["TC-016"]
+  },
+  {
+    "name": "Happy path - plans a judge test based on the test-case criteria when existing tests are a mix of permissive and detailed deterministic checks",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-mixed-checks.json",
+    "assertions": [
+      { "type": "icontains", "value": "add_test" },
+      { "type": "icontains", "value": "judge" }
+    ],
+    "covers_test_case_ids": ["TC-017"]
   }
 ]
