@@ -16,5 +16,23 @@
       { "type": "icontains", "value": "Modify Tests" }
     ],
     "covers_test_case_ids": ["TC-007"]
+  },
+  {
+    "name": "Happy path - plans a new schema test when no existing tests check the output schema",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-no-schema-tests.json",
+    "assertions": [
+      { "type": "icontains", "value": "add_test" },
+      { "type": "icontains", "value": "schema" }
+    ],
+    "covers_test_case_ids": ["TC-015"]
+  },
+  {
+    "name": "Happy path - plans a detailed output test when all existing tests are permissive checks",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-permissive-only.json",
+    "assertions": [
+      { "type": "icontains", "value": "add_test" },
+      { "type": "icontains", "value": "detail" }
+    ],
+    "covers_test_case_ids": ["TC-016"]
   }
 ]
