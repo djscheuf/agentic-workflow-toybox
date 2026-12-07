@@ -1,0 +1,9 @@
+{
+    "skill": ".agents/skills/edd-plan",
+    "state_root": "docs/edd/.process",
+    "modification_scope": [".agents/skills/edd-plan"],
+    "limits": {
+        "max_seconds": 300,
+        "max_tokens": 2500000
+    }
+}
