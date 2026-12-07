@@ -81,5 +81,14 @@
       { "type": "icontains", "value": "Modify Tests" }
     ],
     "covers_test_case_ids": ["TC-006"]
+  },
+  {
+    "name": "Happy path - plans to create a test-suite and add one test when no test-suite exists",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-no-suite.md",
+    "assertions": [
+      { "type": "icontains", "value": "add_test" },
+      { "type": "icontains", "value": "suite" }
+    ],
+    "covers_test_case_ids": ["TC-009"]
   }
 ]
