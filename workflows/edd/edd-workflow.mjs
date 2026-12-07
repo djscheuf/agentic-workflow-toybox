@@ -3,7 +3,9 @@
  * edd-workflow.mjs — one iteration of Eval-Driven Development:
  *   inspect → baseline-eval → plan → do → check → review
  *
- * Usage: node workflows/edd/edd-workflow.mjs <config.json>
+ * Usage: node workflows/edd/edd-workflow.mjs <config.json> [--baseline-results <repo-relative results.json>]
+ *   --baseline-results  reuse a prior run's eval report as the baseline and skip baseline-eval
+ *                       (its `suite` must equal the configured suite).
  *
  * Config contract: workflows/edd/schemas/config.schema.json
  * State: everything the run produces lives under <state_root>/<run_id>/
@@ -25,9 +27,10 @@ import { WorkflowError, createLogger, checkBudget } from "./lib/util.mjs";
 
 const OUTCOME_EXIT = { success: 0, neutral: 0, no_change: 0, failure: 1 };
 
-async function workflow(configPath) {
+async function workflow(configPath, { baselineResults } = {}) {
   const ctx = {
     configPath,
+    providedBaselinePath: baselineResults,
     startedAt: Date.now(),
     log: createLogger(),
     agentUsage: {},
@@ -70,12 +73,15 @@ async function workflow(configPath) {
   return result;
 }
 
-const configPath = process.argv[2];
-if (!configPath) {
-  console.error("Usage: node workflows/edd/edd-workflow.mjs <config.json>");
+const args = process.argv.slice(2);
+const flagAt = args.indexOf("--baseline-results");
+const baselineResults = flagAt >= 0 ? args.splice(flagAt, 2)[1] : undefined;
+const configPath = args[0];
+if (!configPath || (flagAt >= 0 && !baselineResults)) {
+  console.error("Usage: node workflows/edd/edd-workflow.mjs <config.json> [--baseline-results <results.json>]");
   process.exit(2);
 }
 
-const result = await workflow(configPath);
+const result = await workflow(configPath, { baselineResults });
 if (!result || result.result === undefined) process.exit(1);
 process.exit(OUTCOME_EXIT[result.result] ?? 1);

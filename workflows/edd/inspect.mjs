@@ -98,6 +98,16 @@ export async function inspect(ctx) {
   };
   await mkdir(repoPath(root, ctx.paths.tracesDir, phase), { recursive: true });
 
+  // --- provided baseline (optional): same suite path required; baseline-eval is skipped ---
+  if (ctx.providedBaselinePath) {
+    const provided = await readJson(repoPath(root, ctx.providedBaselinePath, phase), phase);
+    requireValue(phase, provided && typeof provided.results === "object" && provided.results !== null, `provided baseline has no results: ${ctx.providedBaselinePath}`);
+    requireValue(phase, provided.suite === suite, `provided baseline suite mismatch: ${provided.suite} !== ${suite}`);
+    ctx.providedBaseline = provided;
+    ctx.paths.baselineResults = ctx.providedBaselinePath;
+    await log(phase, `provided baseline accepted: ${ctx.providedBaselinePath}`);
+  }
+
   await writeJson(repoPath(root, ctx.paths.configCopy, phase), { ...config, suite, test_cases: ctx.testCasesPath, run_id: runId });
   await writeJson(repoPath(root, ctx.paths.progress, phase), {
     run_id: runId,
