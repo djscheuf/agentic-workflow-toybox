@@ -14,5 +14,19 @@
       }
     ],
     "covers_test_case_ids": ["TC-012"]
+  },
+  {
+    "name": "Happy path - change plan includes a Hypothesized Impact section with an explanation or impacted test-case IDs",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-passing-uncovered.json",
+    "assertions": [
+      { "type": "icontains", "value": "Hypothesized Impact" },
+      {
+        "type": "json-schema",
+        "value": {
+          "file": ".agents/skills/edd-plan/schema/plan.schema.json"
+        }
+      }
+    ],
+    "covers_test_case_ids": ["TC-013"]
   }
 ]

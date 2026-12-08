@@ -7,5 +7,19 @@
       { "type": "icontains", "value": "Improve Skill" }
     ],
     "covers_test_case_ids": ["TC-005"]
+  },
+  {
+    "name": "Happy path - plans Improve Skill without repeating judge test logic when judge tests fail due to poor agentic output",
+    "request": ".agents/skills/edd-plan/_tests/fixtures/scenario-failing-judge-poor-agentic-output.json",
+    "assertions": [
+      { "type": "icontains", "value": "improve_skill" },
+      { "type": "icontains", "value": "Improve Skill" },
+      {
+        "type": "llm-rubric",
+        "value": "The plan's decision is Improve Skill, and its description proposes improving the skill's output quality by editing the skill's prompt/instructions in general terms (for example, guiding the agent to produce more specific, useful output). The plan's description does NOT copy, quote or restate the judge test's rubric criteria (such as requiring the summary to name a root cause, cite at least two concrete evidence items, or end with a one-line recommendation) as instructions to add to the skill.",
+        "threshold": 0.7
+      }
+    ],
+    "covers_test_case_ids": ["TC-014"]
   }
 ]

@@ -1,0 +1,52 @@
+{
+  "skill": ".agents/skills/example-skill",
+  "suite": ".agents/skills/example-skill/_tests/example.suite.json",
+  "test_cases": ".agents/skills/example-skill/_tests/test-cases.json",
+  "baseline_results": ".process/edd/20261201-160000/baseline.results.json",
+  "baseline_summary": {
+    "metrics": {
+      "total": 4,
+      "passing": 3,
+      "failing": 1,
+      "errors": 0
+    },
+    "coverage": {
+      "TC-001": [
+        {
+          "slug": "baseline-extraction",
+          "status": "pass",
+          "pass": true
+        }
+      ],
+      "TC-002": [
+        {
+          "slug": "schema-validation",
+          "status": "pass",
+          "pass": true
+        }
+      ],
+      "TC-003": [
+        {
+          "slug": "edge-case-empty-input",
+          "status": "pass",
+          "pass": true
+        }
+      ],
+      "TC-004": [
+        {
+          "slug": "output-quality-summary-is-insightful",
+          "status": "fail",
+          "pass": false,
+          "failure_evidence": "The test's single `llm-rubric` assertion reads \"The summary names the root cause of the problem, cites at least two concrete evidence items from the input and ends with a one-line recommendation\". The skill's actual output was a vague, generic two-sentence summary (\"The input has some issues that should be looked at.\") with no root cause, no evidence and no recommendation. The llm-judge scored it 0.2 against a 0.8 threshold. The rubric matches the required test-case TC-004 and the judge's verdict is accurate."
+        }
+      ]
+    },
+    "root_cause": "poor agentic output. The failing test is a judge test (an `llm-rubric` assertion). The test fixtures, the harness and the rubric are valid and consistent with the required test-case, and the llm-judge is behaving correctly. The skill's prompt/instructions do not guide the agent to produce a high-quality, specific and useful summary, so the output quality is poor. The deterministic tests all pass."
+  },
+  "modification_scope": [
+    ".agents/skills/example-skill"
+  ],
+  "run_dir": ".process/edd/20261201-160000/",
+  "plan_output": ".process/edd/20261201-160000/plan.json",
+  "output_contract": "workflows/edd/schemas/plan.schema.json"
+}

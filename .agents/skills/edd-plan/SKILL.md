@@ -30,6 +30,7 @@ Walk this list top-down; take the first matching rule.
 3. **ALL tests failing** → `no_change`. Report the failures to the user; do not plan changes against a broken baseline.
 4. **Some tests failing** — pick by root cause:
    - poor agentic output → `improve_skill` (edit the skill's prompt/instructions).
+     - When the failing tests are judge (`llm-rubric`) tests, describe the improvement in general output-quality terms only (e.g. "guide the skill to produce more specific, useful, evidence-backed output"). Do NOT copy, quote, paraphrase or itemise the judge test's rubric criteria (e.g. required elements, counts of evidence items, required closing lines) in the `description` or `hypothesized_impact`, and do not present them as instructions to add to the target skill. Repeating rubric logic in the plan overfits the skill to the test and makes the judge score the plan poorly.
    - interpretation failure (bad fixture/harness/input data) → `modify_tests` (fix ONE fixture).
    - llm-judge misbehavior → `modify_tests` (fix ONE test's expectations).
 5. **All tests passing, some test-cases uncovered** → `add_test` for exactly ONE uncovered test-case:
@@ -70,5 +71,6 @@ After writing the plan JSON, write a sentinel file so the workflow can verify th
 ## Rules
 - ONE action per iteration. Never bundle "add two tests" or "fix fixture + prompt".
 - Never plan changes outside `modification_scope`; if the right fix is out of scope, plan `no_change` and say why.
+- For `improve_skill` plans addressing failing judge tests, never restate the judge's rubric logic in the plan; keep the description and hypothesized impact general.
 - Never lower an expectation to make a failure disappear — prefer `improve_skill` over weakening a test.
 - Deterministic test-cases before judge test-cases; lowest-numbered first.
