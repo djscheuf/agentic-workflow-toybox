@@ -90,7 +90,7 @@ export async function loadSuite(path, root) {
     const assertions = [];
     for (const [index, assertion] of entry.assertions.entries()) {
       fields(assertion, ["type", "value", "threshold", "config"], "assertion");
-      requireValue(types.has(assertion.type) && Object.hasOwn(assertion, "value"), "Assertion requires a supported type and value");
+      requireValue(types.has(assertion.type) && Object.hasOwn(assertion, "value"), `Assertion requires a supported type and value (test "${entry.name}", assertion #${index}, type ${JSON.stringify(assertion.type)}, has value: ${Object.hasOwn(assertion, "value")}, suite: ${path})`);
       if (assertion.config !== undefined) {
         requireValue(object(assertion.config), "assertion.config must be an object");
         if (assertion.type !== "custom") fields(assertion.config, [], "assertion.config");
