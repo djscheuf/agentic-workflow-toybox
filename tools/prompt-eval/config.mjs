@@ -4,7 +4,7 @@ import Ajv from "ajv";
 
 import { pathToFileURL } from "node:url";
 
-const types = new Set(["equals", "icontains", "isjson", "json-schema", "llm-rubric", "custom"]);
+const types = new Set(["equals", "icontains", "isjson", "json-schema", "json-value", "llm-rubric", "custom"]);
 const object = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 const requireValue = (condition, message) => { if (!condition) throw new Error(message); };
 const text = (value) => typeof value === "string" && value.trim().length > 0;
@@ -98,6 +98,13 @@ export async function loadSuite(path, root) {
       if (assertion.threshold !== undefined) requireValue(assertion.type === "llm-rubric" && typeof assertion.threshold === "number" && assertion.threshold >= 0 && assertion.threshold <= 1, "Only rubric thresholds in [0,1] are supported");
       if (["equals", "icontains", "llm-rubric"].includes(assertion.type)) requireValue(typeof assertion.value === "string", `${assertion.type} requires a string value`);
       if (assertion.type === "isjson") requireValue(typeof assertion.value === "boolean", "isjson value must be boolean");
+      if (assertion.type === "json-value") {
+        fields(assertion.value, ["key", "expectedValue", "comparison"], "json-value value");
+        requireValue(Object.hasOwn(assertion.value, "expectedValue"), "json-value requires an expectedValue");
+        const segment = "[A-Za-z_$][A-Za-z0-9_$]*(\\[\\d+\\])?";
+        requireValue(typeof assertion.value.key === "string" && new RegExp(`^${segment}(\\.${segment}){0,2}$`).test(assertion.value.key), `json-value key must be 1-3 dot-separated segments like "a.b[0].c", got ${JSON.stringify(assertion.value.key)}`);
+        requireValue(["equal", "not-equal", "contains", "icontains"].includes(assertion.value.comparison), `json-value comparison must be one of equal, not-equal, contains, icontains, got ${JSON.stringify(assertion.value.comparison)}`);
+      }
       let validate;
       if (assertion.type === "json-schema") {
         let schema = assertion.value;

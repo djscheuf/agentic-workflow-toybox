@@ -4,7 +4,7 @@ import { mkdtemp, writeFile, readFile, rm, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadSuite, planSuite } from "./config.mjs";
-import { evaluate, main, preflightModels } from "./evaluator.mjs";
+import { evaluate, main, preflightModels, deterministic } from "./evaluator.mjs";
 import { ErrorCode } from "./harness.mjs";
 
 async function fixture(t, change = () => {}) {
@@ -279,6 +279,66 @@ test("gradeAnalysis custom assertions use the original deterministic helpers", a
   assert.equal(tests["business-value-scores-low-for-truncated-analysis"].pass, true);
   assert.equal(tests["dependencies-scores-high-for-administer-tactic-analysis"].status, "fail");
   assert.equal(report["devin/swe-2"].counts.errors, 0);
+});
+
+test("json-value walks nested locators and compares against expectedValue", async (t) => {
+  const artifact = '```json\n{"result":{"tasks":[{"prop":"skip"},{"prop":"abc"}],"child":{"prop":"abc"}}}\n```';
+  const jv = (key, expectedValue, comparison) => ({ type: "json-value", value: { key, expectedValue, comparison } });
+  for (const [assertion, pass, pattern] of [
+    [jv("result.tasks[1].prop", "abc", "equal"), true],
+    [jv("result.child.prop", "abc", "equal"), true],
+    [jv("result.tasks[0].prop", "abc", "equal"), false, /fails "equal"/],
+    [jv("result.child.prop", "acb", "not-equal"), true],
+    [jv("result.child.prop", "abc", "not-equal"), false, /fails "not-equal"/],
+    [jv("result.child.prop", "B", "icontains"), true],
+    [jv("result.child.prop", "bc", "icontains"), true],
+    [jv("result.child.prop", "bd", "icontains"), false, /fails "icontains"/],
+    [jv("result.child.prop", "acb", "equal"), false, /fails "equal"/],
+    [jv("result.child.prop", "", "equal"), false, /fails "equal"/],
+    [jv("result", { tasks: [{ prop: "skip" }, { prop: "abc" }], child: { prop: "abc" } }, "equal"), true],
+  ]) {
+    const result = deterministic(assertion, artifact);
+    assert.equal(result.pass, pass, `${JSON.stringify(assertion.value)} → ${result.details}`);
+    if (pattern) assert.match(result.details, pattern);
+  }
+});
+
+test("json-value fails distinctly when JSON is absent or a locator step is missing", async () => {
+  const jv = (key, expectedValue = "x", comparison = "equal") => ({ type: "json-value", value: { key, expectedValue, comparison } });
+  const noJson = deterministic(jv("result.prop"), "no json here");
+  assert.equal(noJson.pass, false);
+  assert.match(noJson.details, /no parseable JSON/);
+  const artifact = '{"result":{"tasks":[],"child":{}}}';
+  const missing = deterministic(jv("result.absent.prop"), artifact);
+  assert.match(missing.details, /failed at "absent" — property missing/);
+  const notArray = deterministic(jv("result.child[0].prop"), artifact);
+  assert.match(notArray.details, /failed at "child\[0\]" — .* is not an array/);
+  const outOfRange = deterministic(jv("result.tasks[2].prop"), artifact);
+  assert.match(outOfRange.details, /failed at "tasks\[2\]" — index 2 out of range \(length 0\)/);
+});
+
+test("json-value config rejects malformed values and locators deeper than 3 segments", async (t) => {
+  const jv = (value) => (c) => { c.tests = [{ name: "JV", request: "r", assertions: [{ type: "json-value", value }] }]; };
+  for (const key of ["result", "a.b", "result.tasks[1].prop"]) await fixture(t, jv({ key, expectedValue: "x", comparison: "equal" }));
+  for (const mutate of [
+    jv({ key: "results.tasks[0].child.prop", expectedValue: "x", comparison: "equal" }),
+    jv({ key: "result.child.list[0].prop", expectedValue: "x", comparison: "equal" }),
+    jv({ key: "a..b", expectedValue: "x", comparison: "equal" }),
+    jv({ key: "a.b.c", expectedValue: "x", comparison: "equals" }),
+    jv({ key: "a.b.c", comparison: "equal" }),
+    jv({ expectedValue: "x", comparison: "equal" }),
+    jv("a.b"),
+  ]) await assert.rejects(fixture(t, mutate));
+});
+
+test("json-value runs end-to-end through evaluate as a deterministic assertion", async (t) => {
+  const { suite } = await fixture(t, (config) => {
+    config.tests = [{ name: "JV", request: "r", assertions: [{ type: "json-value", value: { key: "result.prop", expectedValue: "abc", comparison: "equal" } }] }];
+  });
+  assert.equal(planSuite(suite, "deterministic").counts.deterministic_assertions, 2);
+  const report = await evaluate(suite, planSuite(suite), { invoke: async () => ({ error_code: ErrorCode.NONE, stdout: '{"result":{"prop":"abc"}}' }) });
+  assert.equal(report["devin/target"].tests.jv.pass, true);
+  assert.equal(report["devin/target"].tests.jv.assertions["assertion-1"].type, "json-value");
 });
 
 test("invalid configuration fails locally", async (t) => {

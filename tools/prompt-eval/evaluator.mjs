@@ -47,9 +47,34 @@ export function deterministic(assertion, response) {
   let parsed;
   try { parsed = extractJson(response); }
   catch {
-    return assertion.type === "isjson" ? verdict(!assertion.value, "Response is not parseable JSON") : verdict(false, "Response is not parseable JSON");
+    if (assertion.type === "isjson") return verdict(!assertion.value, "Response is not parseable JSON");
+    if (assertion.type === "json-value") return verdict(false, `json-value: no parseable JSON block found in response (key "${assertion.value.key}")`);
+    return verdict(false, "Response is not parseable JSON");
   }
   if (assertion.type === "isjson") return verdict(assertion.value, "Response is parseable JSON");
+  if (assertion.type === "json-value") {
+    const { key, expectedValue, comparison } = assertion.value;
+    let actual = parsed;
+    for (const step of key.split(".")) {
+      const [, property, index] = step.match(/^([A-Za-z_$][A-Za-z0-9_$]*)(?:\[(\d+)\])?$/);
+      if (!actual || typeof actual !== "object" || !Object.hasOwn(actual, property))
+        return verdict(false, `json-value: locator "${key}" failed at "${property}" — property missing on ${JSON.stringify(actual)}`);
+      actual = actual[property];
+      if (index !== undefined) {
+        if (!Array.isArray(actual)) return verdict(false, `json-value: locator "${key}" failed at "${step}" — ${JSON.stringify(actual)} is not an array`);
+        if (Number(index) >= actual.length) return verdict(false, `json-value: locator "${key}" failed at "${step}" — index ${index} out of range (length ${actual.length})`);
+        actual = actual[Number(index)];
+      }
+    }
+    const same = actual === expectedValue || JSON.stringify(actual) === JSON.stringify(expectedValue);
+    const pass = comparison === "equal" ? same
+      : comparison === "not-equal" ? !same
+      : comparison === "contains" ? String(actual).includes(String(expectedValue))
+      : String(actual).toLowerCase().includes(String(expectedValue).toLowerCase());
+    return verdict(pass, pass
+      ? `json-value: "${key}" = ${JSON.stringify(actual)} satisfies "${comparison}"`
+      : `json-value: "${key}" = ${JSON.stringify(actual)} fails "${comparison}" against expected ${JSON.stringify(expectedValue)}`);
+  }
   const valid = assertion.validate(parsed);
   return verdict(valid, valid ? "Response matches JSON Schema" : `JSON Schema mismatch: ${JSON.stringify(assertion.validate.errors)}`);
 }
@@ -173,7 +198,7 @@ Flags filter assertions, not whole mixed tests; empty tests are omitted.
 
   -h, --help                 Show this help without reading files or calling models
   --dry-run                  Validate models and print a plan; no inference/output files
-  --deterministic-only       Select equals, icontains, isjson, json-schema and custom
+  --deterministic-only       Select equals, icontains, isjson, json-schema, json-value and custom
   --judge-only               Select llm-rubric; mutually exclusive with deterministic-only
   --artifact-per-test        Disable artifact reuse; generate one response per test
   -o, --output <path>         New JSON report path (never overwrites existing files)
@@ -204,6 +229,9 @@ function(output, context) runs only during evaluation, with raw response text,
 context.config and context.vars (request plus parameters). Sync/async functions
 must return {pass: boolean, score: number in [0,1], reason: string}. Exceptions
 and malformed results are runtime errors. Custom modules are not sandboxed.
+json-value uses value: {key, expectedValue, comparison}; key is 1-3
+dot-separated locator segments like "result.tasks[1].prop" walked against the
+response's JSON block, and comparison is equal, not-equal, contains or icontains.
 JSON Schema uses Ajv's strict draft-07 support; external $ref loading is not enabled.
 Normal runs create harness temporary files, invoke Devin, and create one report.
 Exit: 0 pass/empty/help/dry-run; 1 assertion failures; 2 config/preflight; 3 runtime errors.
