@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Pre-condition - makes no changes and exits citing the missing skill when the plan's target skill does not exist",
+    "request": ".agents/skills/edd-do/_tests/fixtures/missingSkill.plan.json",
+    "assertions": [
+      { "type": "icontains", "value": "No Change" },
+      { "type": "icontains", "value": "nonexistent-skill-abc" },
+      { "type": "icontains", "value": "exist" }
+    ],
+    "covers_test_case_ids": [
+      "TC-001"
+    ]
+  }
+]

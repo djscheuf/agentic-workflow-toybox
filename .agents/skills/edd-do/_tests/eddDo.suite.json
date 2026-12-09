@@ -5,6 +5,7 @@
   "judge": { "id": "swe-2" },
   "execution": { "max_concurrency": 4, "timeout_seconds": 600 },
   "tests": [
-    { "file": ".agents/skills/edd-do/_tests/tests.no-change.json" }
+    { "file": ".agents/skills/edd-do/_tests/tests.no-change.json" },
+    { "file": ".agents/skills/edd-do/_tests/tests.missing-skill.json" }
   ]
 }
