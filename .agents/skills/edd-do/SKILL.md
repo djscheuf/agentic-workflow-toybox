@@ -12,7 +12,7 @@ Apply exactly one planned refinement action to a target skill and/or its evaluat
 - input plan document exists and names a decision, description, hypothesized impact, and `intended_files`.
 - The target repository worktree has no stray edits from a previous, not-yet-committed-or-reverted attempt in the target skills folder.
 - If `decision` is `no_change`, STOP and report this to chat instead of proceeding.
-- The target skill named by the plan (its folder / `SKILL.md`, e.g. the plan input's `skill` path or the skill named in `intended_files`) must exist. If it does NOT exist, STOP immediately: make NO changes (do not create the skill, its folder, or any other file other than the sentinel), do not draft or plan a replacement, and report a **No Change** outcome to chat that names the missing skill and states that it does not exist.
+- The target skill named by the plan (its folder / `SKILL.md`, e.g. the plan input's `skill` path or the skill named in `intended_files`) must exist. Check this IMMEDIATELY after reading the plan: your very next action after reading the plan is to verify that the target skill's folder / `SKILL.md` exists (do not pause, summarize, or end your turn after reading the plan). If it does NOT exist, STOP immediately: make NO changes (do not create the skill, its folder, or any other file other than the sentinel), do not draft or plan a replacement, and then ALWAYS finish with a chat message reporting a **No Change** outcome that names the missing skill and explicitly states that it does not exist. Noting that the skill "must be checked" without checking it and reporting the outcome is a failure.
 - if `decision` is `add_test` for a Test suite, AND you can detect a test suite already exists for the Target skill, STOP and report this to chat instead of proceeding.
 
 ## Workflow Steps
@@ -39,7 +39,12 @@ assertion/transform JS, or fixtures:
   → Consult the prompt evaluation tools within the repository, limited to
     what is needed to write the planned content correctly.
 
-Stop reading as soon as you can write the planned change.
+HARD CUT-OFF: once you have read the plan and the files it names
+(intended_files, the suite file, the test-cases file), exploration is
+OVER. Do not glob, grep, or open any other file (no sibling suites, other
+skills' test-case catalogs, or assertion-usage surveys). Your very next
+action is to write the planned change (Step 3), then give the Step 4b
+chat statement. Exploration alone is never a complete turn.
 ```
 
 ### Step 3: Make the Minimal Change
@@ -94,12 +99,25 @@ MUST state the concrete changes made or planned, including:
   - each affected file path (from intended_files), and
   - the exact inserted or changed content for each file. For an add_test
     plan this means the new test entry (naming the plan's target
-    test-case) and the suite registration entry.
+    test-case, including its covers_test_case_ids field) and the suite
+    registration entry, each shown in full in the response text.
+
+This statement is UNCONDITIONAL (except for the no_change and
+missing-skill stops above): give it even if file writes fail or are
+unavailable, in which case present the exact content you would have
+written and say that the write could not be performed. It is the last
+thing you do (after the sentinel); a response consisting only of
+exploration or tool calls is a failure.
 
 If you cannot proceed (e.g. a prerequisite fails), say so explicitly and
 why, instead of ending silently. If the target skill does not exist,
 state "No Change", name the missing skill, and say that it does not
-exist; do not describe any authored or planned file content.
+exist; do not describe any authored or planned file content. This
+No Change message is mandatory: once the existence check shows the
+target skill is absent, your final response MUST be this explicit
+statement (e.g. "No Change: the skill <name> does not exist"), and you
+must never end the turn after only reading the plan or only noting
+that existence needs to be verified.
 ```
 
 ### Step 4: Write the Sentinel File
