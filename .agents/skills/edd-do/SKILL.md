@@ -11,8 +11,8 @@ Apply exactly one planned refinement action to a target skill and/or its evaluat
 ## Prerequisites
 - input plan document exists and names a decision, description, hypothesized impact, and `intended_files`.
 - The target repository worktree has no stray edits from a previous, not-yet-committed-or-reverted attempt in the target skills folder.
-- If `decision` is `NO_CHANGE`, STOP and report this to chat instead of proceeding.
-- if 'decision' calls for adding a Test suite, AND you can detect a test suite already exists for the Target skill, STOP and report this to chat instead of proceeding.
+- If `decision` is `no_change`, STOP and report this to chat instead of proceeding.
+- if `decision` is `add_test` for a Test suite, AND you can detect a test suite already exists for the Target skill, STOP and report this to chat instead of proceeding.
 
 ## Workflow Steps
 
@@ -78,6 +78,7 @@ Fix and re-check until every edited file reads cleanly.
 - the verify_params of the sentinel file will follow @/schema/verify-params.schema.json.
 - set the verify_params as follows:
     - set "plan_path" to the path of input plan json, relative to repo root.
+    - set "decision" to the plan's decision (`add_test`, `improve_skill`, `modify_tests`, or `no_change`).
     - set "changed_files" to an array of every changed file, relative to repo root.
 
 ## Quality Checks

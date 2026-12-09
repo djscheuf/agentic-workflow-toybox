@@ -1,5 +1,6 @@
 {
     "plan_path": "path/to/plan.json",
+    "decision": "add_test | improve_skill | modify_tests | no_change",
     "changed_files": [
         "path/to/changed/file"
     ]
