@@ -1,0 +1,6 @@
+{
+    "plan_path": "path/to/plan.json",
+    "changed_files": [
+        "path/to/changed/file"
+    ]
+}

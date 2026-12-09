@@ -1,0 +1,258 @@
+[
+  {
+    "group": "Pre-conditions",
+    "tests": [
+      {
+        "id": "TC-001",
+        "description": "Baseline precondition: an existing skill",
+        "given": [
+          "any plan for a skill ABC",
+          "AND Skill ABC does NOT Exist"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "NO CHANGES are made",
+          "the skill exits citing the missing Skill ABC as the reason"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Plan for Add Tests",
+    "tests": [
+      {
+        "id": "TC-002",
+        "description": "A plan to add a test adds one test for that uncovered test-case to the existing suite",
+        "given": [
+          "a PLAN to Add Test for an uncovered test-case"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "add A test for THAT uncovered test-case to the existing suite"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Deterministic Tests",
+    "tests": [
+      {
+        "id": "TC-003",
+        "description": "Schema/shape test-cases get a deterministic test against a reference schema stored in the skill",
+        "given": [
+          "a PLAN to Add Test for an uncovered test-case",
+          "the test-case describes a result-schema or shape type of check"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "ADD a Deterministic Test",
+          "that test checks the agent's output against the expected schema",
+          "that test checks output against a schema stored as reference within the tested skill"
+        ]
+      },
+      {
+        "id": "TC-004",
+        "description": "Value test-cases get a deterministic test comparing output to the expected value",
+        "given": [
+          "a PLAN to Add Test for an uncovered test-case",
+          "the test-case describes a result-value type of check"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "ADD a Deterministic Test",
+          "that test compares the agent's output value against the expected value"
+        ]
+      },
+      {
+        "id": "TC-005",
+        "description": "Direction/pattern test-cases get a deterministic test checking the output contains the pattern",
+        "given": [
+          "a PLAN to Add Test for an uncovered test-case",
+          "the test-case describes a result-direction or pattern type of check"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "ADD a Deterministic Test",
+          "that test checks the agent's output contains the expected pattern"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Judge Tests",
+    "tests": [
+      {
+        "id": "TC-006",
+        "description": "Quality/characteristic test-cases get a judgement test with a rubric",
+        "given": [
+          "a PLAN to Add Test for an uncovered test-case",
+          "the test-case describes a quality or characteristic type of check"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "ADD a judgement test",
+          "that test uses a rubric that describes the desirable version of the output quality or characteristic"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Plan for Modify Skill",
+    "tests": [
+      {
+        "id": "TC-007",
+        "description": "Fixing a failing deterministic test modifies only skill or reference files without repeating test logic",
+        "given": [
+          "a PLAN to MODIFY the Skill",
+          "the Plan addresses a failing deterministic test"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "ONLY the SKILL file, or reference files, are modified to fix the failing test",
+          "the modification does NOT repeat the test logic",
+          "the modification focuses on improving specifically what the Test case covers"
+        ]
+      },
+      {
+        "id": "TC-008",
+        "description": "Fixing a failing judgement test modifies only skill or reference files without repeating the rubric",
+        "given": [
+          "a PLAN to MODIFY the Skill",
+          "the Plan addresses a failing judgement test"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "ONLY the SKILL file, or reference files, are modified to fix the failing test",
+          "the modification does NOT repeat the test rubric",
+          "the modification focuses on improving the skill's ability to produce outputs that would pass the rubric"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Plan for Modify Tests",
+    "tests": [
+      {
+        "id": "TC-009",
+        "description": "Modifying a test-fixture changes only fixtures to align with expected conditions",
+        "given": [
+          "a PLAN to MODIFY the TESTS",
+          "the Plan addresses a failing judgement test",
+          "the Plan calls for modifying the test-fixture so that it aligns with the expected conditions"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "ONLY the test-fixtures are changed (such as the test prompt harness, or the test input data)",
+          "the change aligns the fixture with the expected conditions"
+        ]
+      },
+      {
+        "id": "TC-010",
+        "description": "Modifying a test-rubric changes only the rubric to align with quality expectations",
+        "given": [
+          "a PLAN to MODIFY the TESTS",
+          "the Plan addresses a failing judgement test",
+          "the Plan calls for modifying the test-rubric so that it aligns with the user expectations"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "ONLY the test-rubric is changed",
+          "the change aligns the rubric with the quality expectations"
+        ]
+      },
+      {
+        "id": "TC-011",
+        "description": "A plan to add an output-schema test adds tests against a schema stored alongside the skill",
+        "given": [
+          "a PLAN to add a test that checks Output Schema"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "add Tests to check output schema against the expected structure, stored alongside the skill"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Plan for NO-Change",
+    "tests": [
+      {
+        "id": "TC-012",
+        "description": "A NO-CHANGE plan results in no changes and an exit citing the plan",
+        "given": [
+          "a PLAN that calls for NO-CHANGE"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "NO CHANGES are made",
+          "the skill exits citing the PLAN as the reason"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "No Test-Suite",
+    "tests": [
+      {
+        "id": "TC-013",
+        "description": "Plan to add a test-suite when none exists creates the suite with one covering test",
+        "given": [
+          "a PLAN to ADD a Test-suite",
+          "NO test-suite exists"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "create a test-suite alongside the skill",
+          "create 1 test to cover 1 uncovered test-case from the skill's test-cases",
+          "the test is added to the test-suite",
+          "the test follows the expectations for adding a Test"
+        ]
+      },
+      {
+        "id": "TC-014",
+        "description": "Plan to add a test-suite when one already exists results in no changes and cites the disparity",
+        "given": [
+          "a PLAN to ADD a Test-suite",
+          "a test-suite ALREADY exists"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "NO CHANGES ARE MADE",
+          "the skill exits citing the disparity between the Plan and the existing TEST SUITE"
+        ]
+      }
+    ]
+  },
+  {
+    "group": "Universal Expectations",
+    "tests": [
+      {
+        "id": "TC-015",
+        "description": "Every scenario produces a sentinel document listing impacted files and the plan path",
+        "given": [
+          "any scenario"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "create a sentinel document that includes the files impacted by the change, if any",
+          "the sentinel document includes the path to the plan file that initiated the change"
+        ]
+      },
+      {
+        "id": "TC-016",
+        "description": "Impacted files stay within the skill directory, are listed in the sentinel, and match the change type",
+        "given": [
+          "any PLAN to Add Test, Improve Skill, or Modify Tests"
+        ],
+        "when": "implementing an EDD plan",
+        "then": [
+          "the impacted files are ONLY within the Skill's directory",
+          "the impacted files are listed in the sentinel document",
+          "Add Test -> new tests and test fixtures or modified test files",
+          "Improve Skill -> modified skill files",
+          "Modify Tests -> modified test files or modified test fixture files"
+        ]
+      }
+    ]
+  }
+]
