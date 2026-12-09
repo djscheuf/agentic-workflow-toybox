@@ -1,6 +1,6 @@
 {
     "skill": ".agents/skills/edd-plan",
-    "state_root": "docs/edd/.process",
+    "state_root": "docs/edd/plan-loop/.process",
     "modification_scope": [".agents/skills/edd-plan"],
     "limits": {
         "max_seconds": 300,

@@ -2,5 +2,5 @@
   "max_iterations": 3,
   "max_total_seconds": 14400,
   "max_total_tokens": 7500000,
-  "state_root": ".process/edd-loop"
+  "state_root": "docs/edd/plan-loop/.process"
 }
