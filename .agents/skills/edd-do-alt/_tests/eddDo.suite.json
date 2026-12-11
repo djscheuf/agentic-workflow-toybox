@@ -9,6 +9,7 @@
     { "file": ".agents/skills/edd-do-alt/_tests/tests.missing-skill.json" },
     { "file": ".agents/skills/edd-do-alt/_tests/tests.add-test.json" },
     { "file": ".agents/skills/edd-do-alt/_tests/tests.add-schema-test.json" },
-    { "file": ".agents/skills/edd-do-alt/_tests/tests.add-value-test.json" }
+    { "file": ".agents/skills/edd-do-alt/_tests/tests.add-value-test.json" },
+    { "file": ".agents/skills/edd-do-alt/_tests/tests.add-pattern-test.json" }
   ]
 }

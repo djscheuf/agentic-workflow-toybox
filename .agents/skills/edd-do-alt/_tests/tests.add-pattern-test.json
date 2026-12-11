@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Add test - pattern test-case gets a deterministic test checking the agent's output contains the expected pattern",
+    "request": ".agents/skills/edd-do-alt/_tests/fixtures/addPatternTest.plan.json",
+    "assertions": [
+      { "type": "json-value", "value": { "key": "verify_params.decision", "expectedValue": "add_test", "comparison": "equal" } },
+      { "type": "json-value", "value": { "key": "verify_params.plan_path", "expectedValue": ".agents/skills/edd-do-alt/_tests/fixtures/addPatternTest.plan.json", "comparison": "equal" } },
+      { "type": "json-value", "value": { "key": "verify_params.changed_files", "expectedValue": "_tests/tests.suite-exists-pattern.json", "comparison": "icontains" } }
+    ],
+    "covers_test_case_ids": [
+      "TC-005"
+    ]
+  }
+]
