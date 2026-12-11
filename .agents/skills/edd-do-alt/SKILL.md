@@ -12,7 +12,7 @@ Apply exactly one planned refinement action to a target skill and/or its evaluat
 - input plan document exists and names a decision, description, hypothesized impact, and `intended_files`.
 - The target repository worktree has no stray edits from a previous, not-yet-committed-or-reverted attempt in the target skills folder.
 - If `decision` is `no_change`, STOP and report this to chat instead of proceeding.
-- The target skill named by the plan (its folder / `SKILL.md`, e.g. the plan input's `skill` path or the skill named in `intended_files`) must exist. Check this IMMEDIATELY after reading the plan: your very next action after reading the plan is to verify that the target skill's folder / `SKILL.md` exists (do not pause, summarize, or end your turn after reading the plan). If it does NOT exist, STOP immediately: make NO changes (do not create the skill, its folder, or any other file other than the sentinel), do not draft or plan a replacement, and then ALWAYS finish with a chat message reporting a **No Change** outcome that names the missing skill and explicitly states that it does not exist. Noting that the skill "must be checked" without checking it and reporting the outcome is a failure.
+- The target skill named by the plan (its folder / `SKILL.md`, e.g. the plan input's `skill` path or the skill named in `intended_files`) must exist. Check this IMMEDIATELY after reading the plan: your very next action after reading the plan is to verify that the target skill's folder / `SKILL.md` exists (do not pause, summarize, or end your turn after reading the plan). If it does NOT exist, STOP immediately: make NO changes (do not create the skill, its folder, or any other file other than the sentinel), do not draft or plan a replacement, and then ALWAYS finish with a chat message reporting a **No Change** outcome that names the missing skill and explicitly states that it does not exist. Noting that the skill "must be checked" without checking it and reporting the outcome is a failure. The check is a single existence probe of the skill folder / `SKILL.md` (one read or listing); its result, present or absent, is never the end of the turn. If absent, the very next output is the text message "No Change: the skill <name> does not exist" (plus the sentinel if a sentinel path was given); an empty response or a bare tool call as the last output is a failed run. If present, proceed straight to Step 2.
 - if `decision` is `add_test` for a Test suite, AND you can detect a test suite already exists for the Target skill, STOP and report this to chat instead of proceeding.
 
 ## Workflow Steps
@@ -45,6 +45,12 @@ stored inside the target skill's own folder if intended_files allow).
 Being unsure whether you have explored enough means you have: your very
 next action is Step 3, never one more read. Exploration alone is never a
 complete turn.
+
+TRANSITION RULE: the moment the last permitted read returns, do not write a
+statement of intent, plan summary, or "I will now..." message. Your very next
+output is the Step 3 edit/write tool call (or, if a write is impossible,
+the Step 4b report with the full planned content). A turn whose final output
+is a statement of intent after reading is a failed run.
 ```
 
 ### Step 3: Make the Minimal Change
@@ -94,6 +100,13 @@ Fix and re-check until every edited file reads cleanly.
 
 ### Step 4b: Always State the Changes in Chat
 ```
+FINAL-OUTPUT GUARANTEE: every run ends with a non-empty text message in
+chat. Whatever the outcome (change made, write failed, no_change, missing
+skill, existing suite), the last thing you do is write that message as
+plain text, never an empty response and never a tool call. After the last
+file read or write, and after the sentinel, do not stop to reflect or read
+more: produce the report immediately.
+
 Reaching this statement is the point of every run. Never end your turn
 after exploration alone, mid-investigation, or after only reading the
 plan; never defer it behind further reading or re-checking. It is the
@@ -115,6 +128,37 @@ edit/write. If a write fails, is denied, or looks unavailable, make at
 most one attempt; do NOT probe, retry, or re-verify. Go straight to
 presenting the full planned file contents and the sentinel JSON in chat,
 stating that the write could not be performed.
+
+A write attempt is NEVER the end of the turn, whether it succeeds, fails,
+is denied, or looks unavailable. Never end a message by announcing that you
+"will now write" or "will attempt" a change or the sentinel: make the tool
+call in that same turn, and after the last write attempt your very next
+output is the final chat report below. A turn that stops after (or instead
+of) the writes, with no changed content and no sentinel JSON in chat, is a
+failed run. The final report is the mandatory last output of every run.
+
+If you cannot write files at all (no write tool, or writes denied), the
+report is still mandatory and must be complete: for each file in
+intended_files show the full planned content (for add_test, the new test
+entry with its covers_test_case_ids and the suite registration entry), then
+the sentinel as a valid, parseable fenced ```json block. Never replace this
+report with a description of what you would do.
+
+FINAL REPORT TEMPLATE (use this exact shape; it must be self-contained, so
+a reader who saw none of your tool calls can apply it):
+  1. "Changed files:" followed by one line per file path from intended_files.
+  2. For each file, a heading with its path, then the exact inserted or
+     changed content in a fenced block (for add_test: the new test entry
+     including covers_test_case_ids, then the suite registration entry).
+     Show content, never a description of content.
+  3. A line stating whether each write succeeded or could not be performed.
+  4. The complete sentinel as a fenced ```json block (task, status,
+     verify_params with plan_path, decision, changed_files).
+Emit this report as one message in the same turn as, and immediately after,
+your last tool call. Do not announce it beforehand ("now I'll summarize") and
+do not end the turn with any other kind of message, including a statement of
+intent, a plan, or a progress note. The report is complete only when the
+sentinel JSON block is present in it.
 
 Uncertainty (e.g. about assertion details, especially for add_test plans
 on schema/shape test-cases): choose the simplest valid option and state
@@ -140,9 +184,10 @@ that existence needs to be verified.
     - set "plan_path" to the path of input plan json, relative to repo root.
     - set "decision" to the plan's decision (`add_test`, `improve_skill`, `modify_tests`, or `no_change`).
     - set "changed_files" to an array of every changed file, relative to repo root.
-- Write the sentinel BEFORE the Step 4b final chat statement, and repeat the sentinel JSON (in a fenced ```json block) in that statement. If the write fails or is unavailable, still present the full sentinel JSON in chat; never end the turn without it. Do not retry or investigate a failed sentinel write: make one attempt, then present the sentinel JSON in chat immediately and finish.
+- Write the sentinel BEFORE the Step 4b final chat statement, and repeat the sentinel JSON (in a fenced ```json block) in that statement. If the write fails or is unavailable, still present the full sentinel JSON in chat; never end the turn without it. Do not retry or investigate a failed sentinel write: make one attempt, then present the sentinel JSON in chat immediately and finish. Whether the sentinel write succeeds or fails, the turn is not over until the Step 4b final chat report (changed content plus sentinel JSON) has been given.
 
 ## Quality Checks
 - [ ] Every changed file is listed in `changed_files`
 - [ ] Made ONLY approved evaluation expectation changes
 - [ ] Deterministic pre-run checks (JSON/JS syntax) pass
+- [ ] The final chat report (changed content plus sentinel JSON block) was the last output of the run
