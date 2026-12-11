@@ -1,0 +1,13 @@
+{
+  "decision": "add_test",
+  "description": "The existing edd-do test suite (.agents/skills/edd-do/_tests/eddDo.suite.json) has no test covering TC-015 from .agents/skills/edd-do/_tests/test-cases.json. TC-015 includes a result-value check: the sentinel document the skill writes must carry the path of the plan file that initiated the change, i.e. verify_params.plan_path must equal the expected plan path. Add one deterministic test for TC-015 to the existing suite: create a new tests file that compares the agent's output value (verify_params.plan_path in the sentinel) against the expected value (the path of the plan fixture used as the request), and register it in the suite.",
+  "hypothesized_impact": {
+    "explanation": "After the change the existing suite contains one more test and the coverage entry for TC-015 becomes non-empty.",
+    "impacted_test_case_ids": ["TC-015"]
+  },
+  "intended_files": [
+    ".agents/skills/edd-do/_tests/eddDo.suite.json",
+    ".agents/skills/edd-do/_tests/tests.sentinel-plan-path.json",
+    ".agents/skills/edd-do/_tests/fixtures/sentinelPlanPath.plan.json"
+  ]
+}
