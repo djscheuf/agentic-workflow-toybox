@@ -1,5 +1,5 @@
 ---
-name: edd-do
+name: edd-do-alt
 description: Implements the single refinement action selected by edd-plan against a target skill's prompt, supporting documents, or evaluation suite, strictly within the authorized file scope. Use immediately after edd-plan in each EDD refinement iteration.
 ---
 
@@ -16,7 +16,6 @@ Apply exactly one planned refinement action to a target skill and/or its evaluat
 - if `decision` is `add_test` AND the plan's description EXPLICITLY says its purpose is to CREATE / bootstrap a brand-new test suite for the target skill (a suite-creation plan), AND you can detect a test suite already exists for the target skill, STOP and report this to chat instead of proceeding. This stop applies ONLY to such explicit suite-creation plans. The existence of a suite is NEVER, by itself, a reason to stop or to report "No Change". An `add_test` plan that names an uncovered test-case (including a schema/shape test-case, e.g. "TC-003") or that adds a test entry to the suite expects the suite to exist: you MUST NOT stop, MUST NOT report "No Change", and MUST proceed through Steps 2-5 (the new test entry covering the named test-case plus its registration in the existing suite file, then the sentinel and the Step 4b report ending with the parseable sentinel JSON block). When in doubt, proceed: only an explicit "create a new suite" purpose in the plan's description makes it a suite-creation plan; a plan that says to add a test to the existing suite, or names a specific test-case to cover, is NOT one.
 
 ## Workflow Steps
-
 ### Step 1: Read the Plan
 read the plan document to understand the decision, description, hypothesized impact, and intended files.
 
@@ -60,6 +59,9 @@ report (changed files, exact planned content, and the sentinel JSON block)
 is emitted in this same turn, directly after the last read or the single
 failed write. Never stop after the reads with only a statement of intent.
 ```
+
+### Step 2.5: Verify supported Assertion types
+Run `node tools/prompt-eval/evaluator.mjs --asserts` to see the supported assertion types, and their usage. 
 
 ### Step 3: Make the Minimal Change
 ```

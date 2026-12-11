@@ -16,7 +16,6 @@ Apply exactly one planned refinement action to a target skill and/or its evaluat
 - if `decision` is `add_test` AND the plan's description EXPLICITLY says its purpose is to CREATE / bootstrap a brand-new test suite for the target skill (a suite-creation plan), AND you can detect a test suite already exists for the target skill, STOP and report this to chat instead of proceeding. This stop applies ONLY to such explicit suite-creation plans. The existence of a suite is NEVER, by itself, a reason to stop or to report "No Change". An `add_test` plan that names an uncovered test-case (including a schema/shape test-case, e.g. "TC-003") or that adds a test entry to the suite expects the suite to exist: you MUST NOT stop, MUST NOT report "No Change", and MUST proceed through Steps 2-5 (the new test entry covering the named test-case plus its registration in the existing suite file, then the sentinel and the Step 4b report ending with the parseable sentinel JSON block). When in doubt, proceed: only an explicit "create a new suite" purpose in the plan's description makes it a suite-creation plan; a plan that says to add a test to the existing suite, or names a specific test-case to cover, is NOT one.
 
 ## Workflow Steps
-
 ### Step 1: Read the Plan
 read the plan document to understand the decision, description, hypothesized impact, and intended files.
 
@@ -51,7 +50,18 @@ statement of intent, plan summary, or "I will now..." message. Your very next
 output is the Step 3 edit/write tool call (or, if a write is impossible,
 the Step 4b report with the full planned content). A turn whose final output
 is a statement of intent after reading is a failed run.
+
+WRITES UNAVAILABLE: if you believe writes are denied or unavailable, do NOT
+announce or "confirm" a write attempt in prose (e.g. "I'll make one write
+attempt to confirm, then report"). Either make the single write tool call
+right now, or go straight to the Step 4b report. In both cases the full
+report (changed files, exact planned content, and the sentinel JSON block)
+is emitted in this same turn, directly after the last read or the single
+failed write. Never stop after the reads with only a statement of intent.
 ```
+
+### Step 2.5: Verify supported Assertion types
+Run `node tools/prompt-eval/evaluator.mjs --asserts` to see the supported assertion types, and their usage. 
 
 ### Step 3: Make the Minimal Change
 ```
@@ -107,7 +117,11 @@ or a statement of intent ("I will now...", "I will attempt..."). Never defer
 the report for more reading, re-checking, or reflection. A write attempt is
 never the end of the turn; do not announce a write, make it. If a write
 fails or is denied, make at most one attempt, do not probe or retry, and
-report the full planned content instead.
+report the full planned content instead. Announcing, previewing, or
+"confirming" a write attempt in prose is never a substitute for the report:
+the report (changed files, exact planned content, and the sentinel JSON
+block) must be emitted in the same turn as the last read or failed write,
+and the sentinel JSON block must always be the final output of the run.
 
 OUTCOME A - a change was made (improve_skill, modify_tests, add_test,
 including add_test to an existing suite), or a write could not be performed.
