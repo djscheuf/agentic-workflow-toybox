@@ -1,7 +1,23 @@
 {
-    "plan_path": "path/to/plan.json",
-    "decision": "add_test | improve_skill | modify_tests | no_change",
-    "changed_files": [
-        "path/to/changed/file"
-    ]
+  "title": "EDD-Do Verification Params Schema",
+  "type": "object",
+  "properties": {
+    "plan_path": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string"
+    },
+    "changed_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "plan_path",
+    "decision",
+    "changed_files"
+  ]
 }
