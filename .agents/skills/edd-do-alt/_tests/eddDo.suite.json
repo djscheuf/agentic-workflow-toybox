@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "prompt": { "file": ".agents/skills/edd-do/_tests/prompt.md" },
+  "prompt": { "file": ".agents/skills/edd-do-alt/_tests/prompt.md" },
   "models": [{ "id": "swe-2" }],
   "judge": { "id": "swe-2" },
   "execution": { "max_concurrency": 4, "timeout_seconds": 600 },
   "tests": [
-    { "file": ".agents/skills/edd-do/_tests/tests.no-change.json" },
-    { "file": ".agents/skills/edd-do/_tests/tests.missing-skill.json" },
-    { "file": ".agents/skills/edd-do/_tests/tests.add-test.json" },
-    { "file": ".agents/skills/edd-do/_tests/tests.add-schema-test.json" }
+    { "file": ".agents/skills/edd-do-alt/_tests/tests.no-change.json" },
+    { "file": ".agents/skills/edd-do-alt/_tests/tests.missing-skill.json" },
+    { "file": ".agents/skills/edd-do-alt/_tests/tests.add-test.json" },
+    { "file": ".agents/skills/edd-do-alt/_tests/tests.add-schema-test.json" }
   ]
 }
