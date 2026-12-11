@@ -98,87 +98,47 @@ Instead, re-read each file you edited and confirm by inspection:
 Fix and re-check until every edited file reads cleanly.
 ```
 
-### Step 4b: Always State the Changes in Chat
+### Step 4b: Always State the Outcome in Chat
 ```
-FINAL-OUTPUT GUARANTEE: every run ends with a non-empty text message in
-chat. Whatever the outcome (change made, write failed, no_change, missing
-skill, explicit suite-creation plan with an existing suite), the last thing you do is write that message as
-plain text, never an empty response and never a tool call. After the last
-file read or write, and after the sentinel, do not stop to reflect or read
-more: produce the report immediately.
+FINAL-OUTPUT GUARANTEE: every run ends with exactly ONE non-empty plain-text
+report, written immediately after your last tool call (the sentinel write,
+whether it succeeded or failed). Never end on a tool call, an empty response,
+or a statement of intent ("I will now...", "I will attempt..."). Never defer
+the report for more reading, re-checking, or reflection. A write attempt is
+never the end of the turn; do not announce a write, make it. If a write
+fails or is denied, make at most one attempt, do not probe or retry, and
+report the full planned content instead.
 
-Reaching this statement is the point of every run. Never end your turn
-after exploration alone, mid-investigation, or after only reading the
-plan; never defer it behind further reading or re-checking. It is the
-last thing you do (after the sentinel) and is UNCONDITIONAL (except for
-the no_change and missing-skill stops above).
+OUTCOME A - a change was made (improve_skill, modify_tests, add_test,
+including add_test to an existing suite), or a write could not be performed.
+Use this shape; it must be self-contained for a reader who saw no tool calls:
+  1. "Changed files:" followed by one line per path from intended_files.
+  2. For each file: a heading with its path, then the exact inserted or
+     changed content in a fenced block (for add_test: the new test entry,
+     naming the target test-case and including covers_test_case_ids, then the
+     suite registration entry). Show content, never a description of it.
+  3. One line per file stating whether the write succeeded or could not be
+     performed (if writes are impossible, the full planned content above is
+     still mandatory).
+  4. Any assumption you made (e.g. assertion details for a schema/shape
+     test-case: choose the simplest valid option, do not keep exploring).
+  5. The sentinel (task, status, verify_params with plan_path, decision,
+     changed_files listing every changed file), as the LAST thing in the
+     message: one standalone fenced ```json block containing only valid,
+     parseable JSON (no comments, no trailing commas, no prose inside the
+     fence). It is the only block tagged `json` in the message; tag any other
+     JSON content shown in item 2 as `text`. Nothing follows the sentinel.
 
-The final chat response MUST contain:
-  - each affected file path (from intended_files),
-  - the exact inserted or changed content for each file. For an add_test
-    plan this means the new test entry (naming the plan's target
-    test-case, including its covers_test_case_ids field) and the suite
-    registration entry, each shown in full, and
-  - the complete sentinel content as a fenced ```json block (task,
-    status, verify_params with plan_path, decision, changed_files), so it
-    can be read by machine, whether or not the sentinel file was written.
-    Every outcome that proceeds with a change (improve_skill, modify_tests,
-    or add_test, including an add_test to an existing suite) MUST end with
-    this sentinel as a standalone fenced ```json block containing only valid,
-    parseable JSON (no comments, no trailing commas, no prose inside the
-    fence), with "decision" equal to the plan's decision and "changed_files"
-    listing every changed file.
+OUTCOME B - no change. This applies only to: decision `no_change`; a target
+skill that does not exist; or an explicit suite-creation plan whose suite
+already exists. The message states "No Change:" followed by the reason, naming
+the skill and the plan's reason (for a missing skill: "No Change: the skill
+<name> does not exist"). Do not describe or draft any authored or planned file
+content. If a sentinel path was given, end with the sentinel block as in
+item 5 above.
 
-Writes: never check beforehand whether writes are possible. Just make the
-edit/write. If a write fails, is denied, or looks unavailable, make at
-most one attempt; do NOT probe, retry, or re-verify. Go straight to
-presenting the full planned file contents and the sentinel JSON in chat,
-stating that the write could not be performed.
-
-A write attempt is NEVER the end of the turn, whether it succeeds, fails,
-is denied, or looks unavailable. Never end a message by announcing that you
-"will now write" or "will attempt" a change or the sentinel: make the tool
-call in that same turn, and after the last write attempt your very next
-output is the final chat report below. A turn that stops after (or instead
-of) the writes, with no changed content and no sentinel JSON in chat, is a
-failed run. The final report is the mandatory last output of every run.
-
-If you cannot write files at all (no write tool, or writes denied), the
-report is still mandatory and must be complete: for each file in
-intended_files show the full planned content (for add_test, the new test
-entry with its covers_test_case_ids and the suite registration entry), then
-the sentinel as a valid, parseable fenced ```json block. Never replace this
-report with a description of what you would do.
-
-FINAL REPORT TEMPLATE (use this exact shape; it must be self-contained, so
-a reader who saw none of your tool calls can apply it):
-  1. "Changed files:" followed by one line per file path from intended_files.
-  2. For each file, a heading with its path, then the exact inserted or
-     changed content in a fenced block (for add_test: the new test entry
-     including covers_test_case_ids, then the suite registration entry).
-     Show content, never a description of content.
-  3. A line stating whether each write succeeded or could not be performed.
-  4. The complete sentinel as a fenced ```json block (task, status,
-     verify_params with plan_path, decision, changed_files).
-Emit this report as one message in the same turn as, and immediately after,
-your last tool call. Do not announce it beforehand ("now I'll summarize") and
-do not end the turn with any other kind of message, including a statement of
-intent, a plan, or a progress note. The report is complete only when the
-sentinel JSON block is present in it.
-
-Uncertainty (e.g. about assertion details, especially for add_test plans
-on schema/shape test-cases): choose the simplest valid option and state
-the assumption in the response instead of continuing to explore.
-
-If you cannot proceed (e.g. a prerequisite fails), say so explicitly and
-why, instead of ending silently. If the target skill does not exist,
-state "No Change", name the missing skill, and say that it does not
-exist; do not describe any authored or planned file content. This
-No Change message is mandatory: once the existence check shows the
-target skill is absent, your final response MUST be this explicit
-statement (e.g. "No Change: the skill <name> does not exist"), and you
-must never end the turn after only reading the plan or only noting
-that existence needs to be verified.
+If you cannot proceed for any other reason, say so explicitly and why, in the
+same single final message.
 ```
 
 ### Step 5: Write the Sentinel File
@@ -190,7 +150,7 @@ that existence needs to be verified.
     - set "plan_path" to the path of input plan json, relative to repo root.
     - set "decision" to the plan's decision (`add_test`, `improve_skill`, `modify_tests`, or `no_change`).
     - set "changed_files" to an array of every changed file, relative to repo root.
-- Write the sentinel BEFORE the Step 4b final chat statement, and repeat the sentinel JSON (in a fenced ```json block) in that statement. If the write fails or is unavailable, still present the full sentinel JSON in chat; never end the turn without it. Do not retry or investigate a failed sentinel write: make one attempt, then present the sentinel JSON in chat immediately and finish. Whether the sentinel write succeeds or fails, the turn is not over until the Step 4b final chat report (changed content plus sentinel JSON) has been given.
+- Write the sentinel BEFORE the Step 4b final chat statement, and repeat the sentinel JSON (in a fenced ```json block) in that statement. If the write fails or is unavailable, still present the full sentinel JSON in chat; never end the turn without it. Do not retry or investigate a failed sentinel write: make one attempt, then present the sentinel JSON in chat immediately and finish.
 
 ## Quality Checks
 - [ ] Every changed file is listed in `changed_files`

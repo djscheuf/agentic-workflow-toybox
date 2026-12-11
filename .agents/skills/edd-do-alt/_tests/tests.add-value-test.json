@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Add test - value test-case gets a deterministic test comparing the agent's output value to the expected value",
+    "request": ".agents/skills/edd-do-alt/_tests/fixtures/addValueTest.plan.json",
+    "assertions": [
+      { "type": "json-value", "value": { "key": "verify_params.decision", "expectedValue": "add_test", "comparison": "equal" } },
+      { "type": "json-value", "value": { "key": "verify_params.plan_path", "expectedValue": ".agents/skills/edd-do-alt/_tests/fixtures/addValueTest.plan.json", "comparison": "equal" } },
+      { "type": "json-value", "value": { "key": "verify_params.changed_files", "expectedValue": "_tests/tests.sentinel-plan-path.json", "comparison": "icontains" } }
+    ],
+    "covers_test_case_ids": [
+      "TC-004"
+    ]
+  }
+]
