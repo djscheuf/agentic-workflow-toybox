@@ -13,7 +13,7 @@ Apply exactly one planned refinement action to a target skill and/or its evaluat
 - The target repository worktree has no stray edits from a previous, not-yet-committed-or-reverted attempt in the target skills folder.
 - If `decision` is `no_change`, STOP and report this to chat instead of proceeding.
 - The target skill named by the plan (its folder / `SKILL.md`, e.g. the plan input's `skill` path or the skill named in `intended_files`) must exist. Check this IMMEDIATELY after reading the plan: your very next action after reading the plan is to verify that the target skill's folder / `SKILL.md` exists (do not pause, summarize, or end your turn after reading the plan). If it does NOT exist, STOP immediately: make NO changes (do not create the skill, its folder, or any other file other than the sentinel), do not draft or plan a replacement, and then ALWAYS finish with a chat message reporting a **No Change** outcome that names the missing skill and explicitly states that it does not exist. Noting that the skill "must be checked" without checking it and reporting the outcome is a failure. The check is a single existence probe of the skill folder / `SKILL.md` (one read or listing); its result, present or absent, is never the end of the turn. If absent, the very next output is the text message "No Change: the skill <name> does not exist" (plus the sentinel if a sentinel path was given); an empty response or a bare tool call as the last output is a failed run. If present, proceed straight to Step 2.
-- if `decision` is `add_test` for a Test suite, AND you can detect a test suite already exists for the Target skill, STOP and report this to chat instead of proceeding.
+- if `decision` is `add_test` AND the plan's description EXPLICITLY says its purpose is to CREATE / bootstrap a brand-new test suite for the target skill (a suite-creation plan), AND you can detect a test suite already exists for the target skill, STOP and report this to chat instead of proceeding. This stop applies ONLY to such explicit suite-creation plans. The existence of a suite is NEVER, by itself, a reason to stop or to report "No Change". An `add_test` plan that names an uncovered test-case (including a schema/shape test-case, e.g. "TC-003") or that adds a test entry to the suite expects the suite to exist: you MUST NOT stop, MUST NOT report "No Change", and MUST proceed through Steps 2-5 (the new test entry covering the named test-case plus its registration in the existing suite file, then the sentinel and the Step 4b report ending with the parseable sentinel JSON block). When in doubt, proceed: only an explicit "create a new suite" purpose in the plan's description makes it a suite-creation plan; a plan that says to add a test to the existing suite, or names a specific test-case to cover, is NOT one.
 
 ## Workflow Steps
 
@@ -102,7 +102,7 @@ Fix and re-check until every edited file reads cleanly.
 ```
 FINAL-OUTPUT GUARANTEE: every run ends with a non-empty text message in
 chat. Whatever the outcome (change made, write failed, no_change, missing
-skill, existing suite), the last thing you do is write that message as
+skill, explicit suite-creation plan with an existing suite), the last thing you do is write that message as
 plain text, never an empty response and never a tool call. After the last
 file read or write, and after the sentinel, do not stop to reflect or read
 more: produce the report immediately.
@@ -122,6 +122,12 @@ The final chat response MUST contain:
   - the complete sentinel content as a fenced ```json block (task,
     status, verify_params with plan_path, decision, changed_files), so it
     can be read by machine, whether or not the sentinel file was written.
+    Every outcome that proceeds with a change (improve_skill, modify_tests,
+    or add_test, including an add_test to an existing suite) MUST end with
+    this sentinel as a standalone fenced ```json block containing only valid,
+    parseable JSON (no comments, no trailing commas, no prose inside the
+    fence), with "decision" equal to the plan's decision and "changed_files"
+    listing every changed file.
 
 Writes: never check beforehand whether writes are possible. Just make the
 edit/write. If a write fails, is denied, or looks unavailable, make at
