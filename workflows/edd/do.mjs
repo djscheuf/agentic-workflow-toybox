@@ -20,7 +20,7 @@ export async function doStep(ctx) {
   requireValue(PHASE, (await stat(sentinelPath).catch(() => null))?.isFile(), `edd-do did not write the sentinel: ${paths.doSentinel}`);
   const sentinel = await readJson(sentinelPath, PHASE);
   requireValue(PHASE, sentinel.task === "edd-do", `sentinel task mismatch: expected edd-do, got ${sentinel.task}`);
-  requireValue(PHASE, sentinel.status === "completed", `sentinel status is ${sentinel.status}, expected completed`);
+  requireValue(PHASE, ["completed", "done"].includes(sentinel.status), `sentinel status is ${sentinel.status}, expected completed or done`);
   const changedFiles = sentinel.verify_params?.changed_files;
   requireValue(PHASE, Array.isArray(changedFiles) && changedFiles.every((f) => typeof f === "string"), `sentinel verify_params.changed_files must be an array of strings`);
   await log(PHASE, `edd-do completed; declared ${changedFiles.length} changed file(s)`);
