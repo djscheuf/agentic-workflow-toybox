@@ -197,6 +197,7 @@ assertions after a global barrier.
 Flags filter assertions, not whole mixed tests; empty tests are omitted.
 
   -h, --help                 Show this help without reading files or calling models
+  --asserts                  List supported assertion types and their usage
   --dry-run                  Validate models and print a plan; no inference/output files
   --deterministic-only       Select equals, icontains, isjson, json-schema, json-value and custom
   --judge-only               Select llm-rubric; mutually exclusive with deterministic-only
@@ -233,11 +234,55 @@ json-value uses value: {key, expectedValue, comparison}; key is 1-3
 dot-separated locator segments like "result.tasks[1].prop" walked against the
 response's JSON block, and comparison is equal, not-equal, contains or icontains.
 JSON Schema uses Ajv's strict draft-07 support; external $ref loading is not enabled.
+Run with --asserts for the full list of supported assertion types and usage.
 Normal runs create harness temporary files, invoke Devin, and create one report.
 Exit: 0 pass/empty/help/dry-run; 1 assertion failures; 2 config/preflight; 3 runtime errors.
 Examples:
   node tools/prompt-eval/evaluator.mjs evals/suite.json --output evals/results.json
   node tools/prompt-eval/evaluator.mjs evals/suite.json --dry-run --judge-only
+`;
+
+const asserts = `Supported assertion types
+Each test's assertions entry is {type, value, threshold?, config?}.
+Only llm-rubric accepts threshold; only custom accepts a nonempty config.
+
+Deterministic (selected by --deterministic-only):
+
+  equals       value: string
+               Confirms the raw response exactly equals value.
+
+  icontains    value: string
+               Confirms the response contains value, case-insensitively.
+
+  isjson       value: boolean
+               Confirms the response does (true) or does not (false)
+               contain a parseable JSON block.
+
+  json-schema  value: <draft-07 schema object> | {file: "path/to/schema.json"}
+               Confirms the response's JSON block validates against the
+               schema (Ajv strict draft-07; no external $refs). A {file}
+               reference loads the schema from a repository-relative path.
+
+  json-value   value: {key, expectedValue, comparison}
+               Walks a 1-3 segment dot locator like "result.tasks[1].prop"
+               into the response's JSON block and compares the found value
+               to expectedValue. comparison is one of equal, not-equal,
+               contains, icontains. Confirms a specific field in the JSON
+               output meets the comparison.
+
+  custom       value: {file, function}; optional config: {...}
+               Loads a trusted local CommonJS/ESM module and calls its
+               exported function(output, context) with the raw response
+               text, context.config and context.vars (request plus
+               parameters). Must return {pass: boolean, score in [0,1],
+               reason: string}. Confirms whatever the module checks.
+
+Judge (selected by --judge-only):
+
+  llm-rubric   value: string; optional threshold in [0,1] (default 0.8)
+               Sends the request, parameters, rendered prompt and response
+               to the configured judge model with the rubric text in value.
+               Confirms the judge's 0-1 score meets the threshold.
 `;
 
 async function outputAvailable(path) {
@@ -268,13 +313,14 @@ export async function main(args = process.argv.slice(2), dependencies = {}) {
   let running = false;
   try {
     const { values, positionals } = parseArgs({ args, allowPositionals: true, options: {
-      help: { type: "boolean", short: "h" }, "dry-run": { type: "boolean" },
+      help: { type: "boolean", short: "h" }, asserts: { type: "boolean" }, "dry-run": { type: "boolean" },
       "deterministic-only": { type: "boolean" }, "judge-only": { type: "boolean" },
       "artifact-per-test": { type: "boolean" },
       output: { type: "string", short: "o" }, "repo-root": { type: "string" },
       "max-concurrency": { type: "string" }, verbose: { type: "boolean", short: "v" }, quiet: { type: "boolean", short: "q" },
     } });
     if (values.help) { stdout(help); return 0; }
+    if (values.asserts) { stdout(asserts); return 0; }
     if (positionals.length !== 1) throw new Error("Provide exactly one suite JSON file; use --help");
     if (values["deterministic-only"] && values["judge-only"]) throw new Error("Mode flags are mutually exclusive");
     if (values.verbose && values.quiet) throw new Error("verbose and quiet are mutually exclusive");
