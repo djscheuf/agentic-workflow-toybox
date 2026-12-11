@@ -51,6 +51,14 @@ statement of intent, plan summary, or "I will now..." message. Your very next
 output is the Step 3 edit/write tool call (or, if a write is impossible,
 the Step 4b report with the full planned content). A turn whose final output
 is a statement of intent after reading is a failed run.
+
+WRITES UNAVAILABLE: if you believe writes are denied or unavailable, do NOT
+announce or "confirm" a write attempt in prose (e.g. "I'll make one write
+attempt to confirm, then report"). Either make the single write tool call
+right now, or go straight to the Step 4b report. In both cases the full
+report (changed files, exact planned content, and the sentinel JSON block)
+is emitted in this same turn, directly after the last read or the single
+failed write. Never stop after the reads with only a statement of intent.
 ```
 
 ### Step 3: Make the Minimal Change
@@ -107,7 +115,11 @@ or a statement of intent ("I will now...", "I will attempt..."). Never defer
 the report for more reading, re-checking, or reflection. A write attempt is
 never the end of the turn; do not announce a write, make it. If a write
 fails or is denied, make at most one attempt, do not probe or retry, and
-report the full planned content instead.
+report the full planned content instead. Announcing, previewing, or
+"confirming" a write attempt in prose is never a substitute for the report:
+the report (changed files, exact planned content, and the sentinel JSON
+block) must be emitted in the same turn as the last read or failed write,
+and the sentinel JSON block must always be the final output of the run.
 
 OUTCOME A - a change was made (improve_skill, modify_tests, add_test,
 including add_test to an existing suite), or a write could not be performed.
