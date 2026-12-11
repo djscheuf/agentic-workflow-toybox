@@ -1,7 +1,7 @@
 {
-    "skill": ".agents/skills/edd-do",
+    "skill": ".agents/skills/edd-do-alt",
     "state_root": "docs/edd/do-loop/.process",
-    "modification_scope": [".agents/skills/edd-do"],
+    "modification_scope": [".agents/skills/edd-do-alt"],
     "limits": {
         "max_seconds": 300,
         "max_tokens": 2500000

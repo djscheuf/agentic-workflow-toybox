@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Add test - schema/shape test-case gets a deterministic test against a reference schema stored in the skill",
+    "request": ".agents/skills/edd-do/_tests/fixtures/addSchemaTest.plan.json",
+    "assertions": [
+      { "type": "json-value", "value": { "key": "verify_params.decision", "expectedValue": "add_test", "comparison": "equal" } },
+      { "type": "json-value", "value": { "key": "verify_params.changed_files", "expectedValue": "_tests/tests.sentinel-schema.json", "comparison": "icontains" } }
+    ],
+    "covers_test_case_ids": [
+      "TC-003"
+    ]
+  }
+]

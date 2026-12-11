@@ -1,0 +1,10 @@
+{
+  "decision": "improve_skill",
+  "description": "Add a missing-input validation step to the nonexistent-skill-abc skill so it rejects empty requests.",
+  "hypothesized_impact": {
+    "explanation": "The nonexistent-skill-abc skill will reject empty requests instead of proceeding."
+  },
+  "intended_files": [
+    ".agents/skills/nonexistent-skill-abc/SKILL.md"
+  ]
+}

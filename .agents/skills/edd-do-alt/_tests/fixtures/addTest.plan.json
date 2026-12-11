@@ -1,0 +1,13 @@
+{
+  "decision": "add_test",
+  "description": "The existing edd-do test suite (.agents/skills/edd-do/_tests/eddDo.suite.json) has no test covering TC-004 from .agents/skills/edd-do/_tests/test-cases.json. Add one deterministic test for TC-004 to the existing suite: create a new tests file that exercises the test-case and register it in the suite.",
+  "hypothesized_impact": {
+    "explanation": "After the change the existing suite contains one more test and the coverage entry for TC-004 becomes non-empty.",
+    "impacted_test_case_ids": ["TC-004"]
+  },
+  "intended_files": [
+    ".agents/skills/edd-do/_tests/eddDo.suite.json",
+    ".agents/skills/edd-do/_tests/tests.value.json",
+    ".agents/skills/edd-do/_tests/fixtures/value.plan.json"
+  ]
+}

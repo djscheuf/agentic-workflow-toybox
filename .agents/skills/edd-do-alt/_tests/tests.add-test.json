@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Add test - adds one test for the named uncovered test-case to the existing suite",
+    "request": ".agents/skills/edd-do/_tests/fixtures/addTest.plan.json",
+    "assertions": [
+      { "type": "icontains", "value": "TC-004" },
+      { "type": "icontains", "value": "eddDo.suite.json" },
+      { "type": "icontains", "value": "covers_test_case_ids" },
+      { "type": "icontains", "value": "tests.value.json" }
+    ],
+    "covers_test_case_ids": [
+      "TC-002"
+    ]
+  }
+]
