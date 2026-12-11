@@ -60,8 +60,37 @@ is emitted in this same turn, directly after the last read or the single
 failed write. Never stop after the reads with only a statement of intent.
 ```
 
-### Step 2.5: Verify supported Assertion types
-Run `node tools/prompt-eval/evaluator.mjs --asserts` to see the supported assertion types, and their usage. 
+### Step 2.5: Supported Assertion types (part of the Step 2 reads, never a separate phase)
+```
+Only for `add_test` / `modify_tests` plans: the single command
+`node tools/prompt-eval/evaluator.mjs --asserts` lists the supported
+assertion types and their usage. It counts as one of the Step 2 reads: issue
+it in the SAME batch as the plan-named file reads (before the HARD CUT-OFF),
+never after them. For `improve_skill` plans, or once the cut-off has been
+reached, SKIP it entirely.
+
+It is never a reason to pause, summarize, or end the turn. If it fails, is
+unavailable, or its output is unclear, ignore it and copy an assertion
+pattern from the suite file you already read. The moment the reads
+(including this one) return, the very next action is the Step 3 write.
+
+ADD_TEST CONTINUATION (the reads are only the first third of the run):
+  reads (plan, suite, test-cases, --asserts)  -> NOT a result, NOT a stopping point
+  -> edit/write the new test entry + register it in the suite
+  -> re-read the edited file(s)
+  -> write the sentinel file
+  -> emit the Step 4b OUTCOME A report, ending in the sentinel JSON block.
+The output of `--asserts` is reference material, never something to
+summarize or comment on. Choose the assertion type from the named
+test-case's kind and make the edit immediately:
+  - schema/shape test-case  -> json-schema (schema file stored in the target
+                               skill's folder if intended_files allow, else an
+                               inline draft-07 schema object)
+  - value test-case         -> json-value (or equals)
+  - pattern test-case       -> icontains (or custom)
+  - otherwise               -> copy the nearest existing entry in the suite.
+No text may be written between the last read and the Step 3 tool call.
+```
 
 ### Step 3: Make the Minimal Change
 ```
@@ -122,6 +151,20 @@ report the full planned content instead. Announcing, previewing, or
 the report (changed files, exact planned content, and the sentinel JSON
 block) must be emitted in the same turn as the last read or failed write,
 and the sentinel JSON block must always be the final output of the run.
+
+ADD_TEST RUNS: an `add_test` run is complete ONLY when it has (1) written
+the new test entry and its suite registration, (2) written the sentinel, and
+(3) emitted the full OUTCOME A report ending in the parseable sentinel JSON
+block. Ending the turn after reads, after the assertion-type lookup, or after
+any tool call without that report is a failed run. This holds even when writes
+are unavailable: then emit the full planned content and the sentinel JSON
+block in the report instead.
+
+SELF-CHECK BEFORE ENDING ANY add_test TURN: if the last thing you did was a
+read, a listing, or the `--asserts` lookup, you are NOT done: perform the
+Step 3 edit now. If you have made the edits and the sentinel but not yet
+written the OUTCOME A report, write it now. The turn's final output must be
+the report whose last element is the fenced ```json sentinel block.
 
 OUTCOME A - a change was made (improve_skill, modify_tests, add_test,
 including add_test to an existing suite), or a write could not be performed.
